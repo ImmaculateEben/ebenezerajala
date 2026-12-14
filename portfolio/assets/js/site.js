@@ -142,6 +142,76 @@ document.addEventListener("ea:content", (event) => {
   }
 });
 
+// Project card tags stay on one line: the category chip holds still and the other tags
+// loop sideways, but only when they are too wide for the card.
+const TAG_SPEED = 30; // pixels per second
+const TAG_GAP = 8; // matches the chip gap in site.css
+
+function buildTagMarquee(row) {
+  row.dataset.marquee = "";
+  const tags = [...row.children].filter((el) => !el.classList.contains("project-card-category"));
+  if (!tags.length) return;
+  const viewport = document.createElement("div");
+  viewport.className = "tag-marquee";
+  const track = document.createElement("div");
+  track.className = "tag-track";
+  const group = document.createElement("div");
+  group.className = "tag-group";
+  group.append(...tags);
+  track.appendChild(group);
+  viewport.appendChild(track);
+  row.appendChild(viewport);
+}
+
+function sizeTagMarquee(row) {
+  const viewport = row.querySelector(".tag-marquee");
+  const track = viewport?.firstElementChild;
+  const group = track?.firstElementChild;
+  if (!group || !viewport.clientWidth) return; // not laid out yet; the next resize pass handles it
+  track.querySelectorAll(".tag-group[aria-hidden]").forEach((copy) => copy.remove());
+  const scroll = !reduceMotion && group.offsetWidth - TAG_GAP > viewport.clientWidth;
+  row.classList.toggle("is-scrolling", scroll);
+  if (!scroll) return;
+  const copy = group.cloneNode(true);
+  copy.setAttribute("aria-hidden", "true");
+  track.appendChild(copy);
+  track.style.setProperty("--tag-duration", `${Math.max(8, group.offsetWidth / TAG_SPEED).toFixed(1)}s`);
+}
+
+function initTagMarquees() {
+  const pending = new Set();
+  let frame = 0;
+  const flush = () => {
+    frame = 0;
+    pending.forEach(sizeTagMarquee);
+    pending.clear();
+  };
+  const queue = (row) => {
+    pending.add(row);
+    if (!frame) frame = requestAnimationFrame(flush);
+  };
+  const scan = (root = document) => {
+    root.querySelectorAll(".project-card-tags:not([data-marquee])").forEach((row) => {
+      buildTagMarquee(row);
+      queue(row);
+    });
+  };
+  const resizeAll = () => document.querySelectorAll(".project-card-tags[data-marquee]").forEach(queue);
+
+  scan();
+  // main.js draws cards after load and redraws them when a filter changes.
+  new MutationObserver((records) => {
+    if (records.some((r) => r.addedNodes.length)) scan();
+  }).observe(document.body, { childList: true, subtree: true });
+  let resizeTimer = 0;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(resizeAll, 150);
+  });
+  // Chip widths change once the web fonts arrive.
+  document.fonts?.ready.then(resizeAll);
+}
+
 // Stat numbers count up from zero the first time they scroll into view.
 function countUp(el) {
   const target = el.textContent.trim();
@@ -231,4 +301,5 @@ document.addEventListener("DOMContentLoaded", () => {
   if (document.body.hasAttribute("data-standalone")) initStandaloneNav();
   initMenuState();
   initCountUps();
+  initTagMarquees();
 });

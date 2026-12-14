@@ -217,9 +217,18 @@ h2,.h2{font-size:clamp(30px,3.7vw,48px);font-weight:800;letter-spacing:-.01em}
 .project-card-body h3{font-size:22px;margin-bottom:8px}
 .pgrid[data-count="5"] .project-card:nth-child(-n+2) h3,.pgrid[data-count="4"] .project-card h3,.pgrid[data-count="2"] .project-card h3{font-size:25px}
 .project-desc{color:var(--muted);font-size:16px;line-height:1.6;margin:0 0 16px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.project-card-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
-.project-card-tags span{font:600 13px/1 var(--head);padding:7px 12px;border-radius:999px;background:#EEF4FF;color:var(--blue-t)}
+.project-card-tags{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;margin-top:auto;min-width:0;overflow:hidden}
+.project-card-tags span{flex:none;white-space:nowrap;font:600 13px/1 var(--head);padding:7px 12px;border-radius:999px;background:#EEF4FF;color:var(--blue-t)}
 .project-card-tags .project-card-category{background:#FFE8D8;color:var(--orange-t)}
+/* One-line tag strip; site.js loops it when the tags are wider than the card */
+.tag-marquee{flex:1;min-width:0;overflow:hidden}
+.project-card-tags.is-scrolling .tag-marquee{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 32px),transparent)}
+.tag-track{display:flex;width:max-content}
+.tag-group{display:flex;gap:8px;flex:none;padding-right:8px}
+.project-card-tags.is-scrolling .tag-track{animation:tag-scroll var(--tag-duration,16s) linear infinite}
+.project-card:hover .tag-track,.project-card:focus-within .tag-track{animation-play-state:paused}
+@keyframes tag-scroll{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.tag-marquee{overflow-x:auto;scrollbar-width:none}.tag-marquee::-webkit-scrollbar{display:none}}
 .project-card-footer{display:flex;flex-wrap:wrap;gap:10px;padding:20px 24px 24px}
 .project-card-footer .btn{padding:13px 22px;font-size:15.5px}
 .project-card-footer .btn-outline{background:#fff;color:var(--navy);border-color:var(--line)}
