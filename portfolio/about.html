@@ -5,146 +5,266 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About | Ebenezer Ajala</title>
   <meta name="description" content="Learn more about Ebenezer Ajala, his work background, education, and approach to building modern WordPress experiences.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="author" content="Ebenezer Ajala">
+  <meta name="theme-color" content="#FFF8F0">
+  <meta property="og:locale" content="en_US">
   <meta property="og:title" content="About | Ebenezer Ajala">
   <meta property="og:description" content="Experience, background, and professional focus.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/images/profile-placeholder.svg">
+  <meta property="og:url" content="https://immaculatedesigns.com.ng/about">
+  <meta property="og:site_name" content="Ebenezer Ajala">
+  <meta property="og:image" content="https://immaculatedesigns.com.ng/assets/images/profile-placeholder.svg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="/about">
+  <link rel="canonical" href="https://immaculatedesigns.com.ng/about">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="manifest" href="site.webmanifest">
-  <script>
-    (function () {
-      try {
-        var theme = localStorage.getItem("ea_theme");
-        var resolvedTheme = theme === "light" || theme === "gold" || theme === "dark" ? theme : "light";
-        document.documentElement.setAttribute("data-theme", resolvedTheme);
-      } catch (error) {}
-    })();
-  </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261005">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Outfit:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261204">
+  <noscript>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>.reveal{opacity:1}</style>
+  </noscript>
 </head>
 <body>
-  <nav id="navbar" class="scrolled">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14.5s1.5 2 4 2 4-2 4-2M9 9.5h.01M15 9.5h.01"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.7-5.5 6.5-5.5s5.5 2 6.5 5.5M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.6c1.8.7 3 2.6 3.5 5.4"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M3.5 16a8.5 8.5 0 1 1 17 0"/><path d="M12 16l4.5-5"/><circle cx="12" cy="16" r="1.4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+    <symbol id="i-wp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7 9l2.4 7 2.6-6.6 2.6 6.6L17 9"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2l10 5-10 5L2 7z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="M12 15l-3-3a22 22 0 0 1 2-4A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></symbol>
+    <symbol id="i-grad" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+    <symbol id="cloud" viewBox="0 0 120 50"><path fill="#fff" d="M18 48h86a14 14 0 0 0 1-28 22 22 0 0 0-41-9 16 16 0 0 0-30 8A13 13 0 0 0 18 48z"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path fill="#F2B33D" d="M12 0C13 8 16 11 24 12 16 13 13 16 12 24 11 16 8 13 0 12 8 11 11 8 12 0z"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav id="navbar" aria-label="Main">
     <div class="nav-container">
-      <a href="/" class="logo">EA<span>.</span></a>
+      <a href="/" class="logo" aria-label="Ebenezer Ajala, home">EA<span>.</span></a>
       <div class="nav-links" id="navLinks">
         <a href="/" class="nav-link">Home</a>
-        <a href="/about" class="nav-link active">About</a>
+        <a href="/about" class="nav-link active" aria-current="page">About</a>
         <a href="/skills" class="nav-link">Skills</a>
         <a href="/experience" class="nav-link">Experience</a>
         <a href="/projects" class="nav-link">Projects</a>
-        <a href="/contact" class="nav-link">Contact</a>
+        <a href="/contact" class="nav-link nav-panel-cta btn btn-orange">Let's Talk <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
-      <div class="hamburger" id="hamburger">
-        <div class="line1"></div>
-        <div class="line2"></div>
-        <div class="line3"></div>
-      </div>
+      <a href="/contact" class="btn btn-orange btn-sm nav-cta">Let's Talk <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <button type="button" class="hamburger" id="hamburger" aria-controls="navLinks" aria-expanded="false" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </nav>
 
-  <section class="page-header">
-    <div class="container">
-      <span class="page-header-badge fade-in-up"><i class="fa-solid fa-user"></i> About Me</span>
-      <h1 class="fade-in-up delay-1">Building Digital <span class="highlight">Experiences</span></h1>
-      <p class="fade-in-up delay-2" data-animated-title>WordPress Website Developer</p>
-    </div>
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-  </section>
+  <main id="main">
+    <section class="phero">
+      <div class="wrap phero-grid">
+        <div class="phero-copy">
+          <span class="eyebrow enter"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg> About me</span>
+          <h1 class="enter delay-1">Building digital <span class="mk">experiences</span><span class="dots">.</span></h1>
+          <p class="hero-role enter delay-2"><span class="role-type" data-animated-title>WordPress Developer</span></p>
+          <div class="btn-row enter delay-3">
+            <a id="about-resume-link" href="assets/Ebenezer_O._Ajala_Resume.docx" class="btn btn-orange" download>Download Resume <svg class="ic" aria-hidden="true"><use href="#i-download"/></svg></a>
+            <a href="/experience" class="btn btn-white">See My Experience <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="phero-art enter delay-2" aria-hidden="true">
+          <svg viewBox="0 0 520 420"><defs><linearGradient id="ph-sun" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2B33D"/><stop offset="1" stop-color="#EA7235"/></linearGradient></defs>
+            <circle cx="438" cy="80" r="46" fill="url(#ph-sun)"/>
+            <use href="#cloud" x="296" y="62" width="110" height="46"/>
+            <ellipse cx="270" cy="394" rx="190" ry="12" fill="#0F2B5B" fill-opacity=".07"/>
+            <g transform="rotate(-4 262 250)">
+              <rect x="122" y="134" width="292" height="244" rx="28" fill="#0F2B5B" fill-opacity=".1"/>
+              <rect x="114" y="124" width="292" height="244" rx="28" fill="#fff" stroke="#F0E2D3" stroke-width="2"/>
+              <circle cx="194" cy="204" r="44" fill="#DCE7FD"/>
+              <circle cx="194" cy="192" r="16" fill="#2563EB"/>
+              <path d="M164 234a30 24 0 0 1 60 0z" fill="#2563EB"/>
+              <rect x="260" y="178" width="112" height="13" rx="6.5" fill="#0F2B5B"/>
+              <rect x="260" y="201" width="84" height="9" rx="4.5" fill="#D3DEF5"/>
+              <rect x="260" y="220" width="64" height="9" rx="4.5" fill="#D3DEF5"/>
+              <rect x="144" y="274" width="76" height="28" rx="14" fill="#FFE6A8"/>
+              <rect x="230" y="274" width="92" height="28" rx="14" fill="#FFDDC8"/>
+              <rect x="332" y="274" width="46" height="28" rx="14" fill="#DDF3D6"/>
+              <rect x="144" y="320" width="232" height="9" rx="4.5" fill="#EEF2FA"/>
+              <rect x="144" y="338" width="170" height="9" rx="4.5" fill="#EEF2FA"/>
+            </g>
+            <g class="fl">
+              <path d="M92 110l-8 26 28-24z" fill="#fff" stroke="#F0E2D3" stroke-width="2" stroke-linejoin="round"/>
+              <rect x="38" y="56" width="154" height="58" rx="29" fill="#fff" stroke="#F0E2D3" stroke-width="2"/>
+              <path d="M91 113h20" stroke="#fff" stroke-width="5"/>
+              <text x="115" y="93" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="700" font-size="24" fill="#0F2B5B">Hello!</text>
+            </g>
+            <g class="fl b"><circle cx="92" cy="268" r="32" fill="#fff" stroke="#FFDDC8" stroke-width="5"/><use href="#i-pin" x="74" y="250" width="36" height="36" fill="none" stroke="#B8501C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+            <g class="fl c"><circle cx="448" cy="300" r="32" fill="#fff" stroke="#DCE7FD" stroke-width="5"/><use href="#i-smile" x="430" y="282" width="36" height="36" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+            <use href="#spark" x="214" y="86" width="22" height="22"/><use href="#spark" x="474" y="198" width="16" height="16"/><use href="#spark" x="58" y="344" width="18" height="18"/>
+          </svg>
+        </div>
+      </div>
+      <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46C220 100 430 0 720 44S1240 96 1440 30V90H0Z" fill="#FFFFFF"/></svg>
+    </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="about-grid">
-        <div class="about-text reveal">
-          <h2 class="section-title">Who I Am</h2>
+    <section class="sec s-white" aria-labelledby="story-title">
+      <div class="wrap about-grid">
+        <div class="about-copy reveal">
+          <span class="eyebrow o">My story</span>
+          <h2 id="story-title">Who I am</h2>
           <div id="profile-bio-container">
             <p>I help businesses ship clearer, faster websites that support credibility, search visibility, and conversion.</p>
           </div>
-          <a id="about-resume-link" href="assets/docs/resume.docx" class="btn btn-primary" download>Download Resume <i class="fa-solid fa-download"></i></a>
+          <div class="btn-row">
+            <a href="/contact" class="btn btn-blue">Let's Talk <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a href="/projects" class="btn btn-white">View Projects <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
         </div>
-        <div class="about-image reveal delay-1">
-          <div class="profile-card">
-            <div class="profile-image-wrap">
-              <img class="profile-img-dynamic" src="assets/images/profile-placeholder.svg" alt="Ebenezer Ajala">
-            </div>
-            <div class="profile-info">
-              <h3 id="profile-name">Ebenezer Ajala</h3>
-              <p class="accent-text" data-animated-title>WordPress Website Developer</p>
-              <ul class="profile-details">
-                <li><i class="fa-solid fa-location-dot"></i> <span id="profile-location">Lagos, Nigeria</span></li>
-                <li><i class="fa-solid fa-envelope"></i> <span id="profile-email">ebenezerajala1305@gmail.com</span></li>
-                <li><i class="fa-brands fa-linkedin"></i> <a id="profile-linkedin" href="https://www.linkedin.com/in/ebenezer-ajala13" target="_blank" rel="noopener noreferrer">linkedin.com/in/ebenezer-ajala13</a></li>
-                <li><i class="fa-brands fa-github"></i> <a id="profile-github" href="https://github.com/ImmaculateEben" target="_blank" rel="noopener noreferrer">github.com/ImmaculateEben</a></li>
-              </ul>
-            </div>
+        <div class="pcard reveal delay-1">
+          <span class="pcard-sun" aria-hidden="true"></span>
+          <div class="pcard-photo"><img class="profile-img-dynamic" src="https://rsawwbmgbcknuqpueioc.supabase.co/storage/v1/object/public/portfolio-assets/profile/1773439256140-ebenezer-ajala-suit-pssport-w.webp" alt="Ebenezer Ajala" width="1024" height="1256" loading="lazy"></div>
+          <h3 id="profile-name">Ebenezer Ajala</h3>
+          <p class="status-pill" id="availability-badge" data-available="yes">Available for new work</p>
+          <ul class="pdetails">
+            <li><span class="pi tone-orange"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></span><span id="profile-location">Lagos, Nigeria</span></li>
+            <li><span class="pi tone-blue"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span><span id="profile-email">ebenezerajala1305@gmail.com</span></li>
+            <li><span class="pi tone-gold"><svg class="ic" aria-hidden="true"><use href="#i-linkedin"/></svg></span><a id="profile-linkedin" href="https://www.linkedin.com/in/ebenezer-ajala13" target="_blank" rel="noopener noreferrer">linkedin.com/in/ebenezer-ajala13</a></li>
+            <li><span class="pi tone-green"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg></span><a id="profile-github" href="https://github.com/ImmaculateEben" target="_blank" rel="noopener noreferrer">github.com/ImmaculateEben</a></li>
+          </ul>
+        </div>
+      </div>
+      <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C180-6 360 70 640 42S1100-4 1440 52V90H0Z" fill="#FFF1D6"/></svg>
+    </section>
+
+    <section class="sec s-stats" aria-labelledby="stats-title">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="eyebrow y">In numbers</span>
+          <h2 id="stats-title">At a glance</h2>
+        </div>
+        <div class="tgrid four reveal delay-1">
+          <div class="tile tone-blue">
+            <div class="tchip" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg></div>
+            <span class="num" id="stat-years" data-count-up>5+</span>
+            <p>Years of experience</p>
+          </div>
+          <div class="tile tone-orange">
+            <div class="tchip" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></div>
+            <span class="num" id="stat-clients" data-count-up>30+</span>
+            <p>Clients served</p>
+          </div>
+          <div class="tile tone-gold">
+            <div class="tchip" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-gauge"/></svg></div>
+            <span class="num" id="stat-speed" data-count-up>40%</span>
+            <p>Average speed boost</p>
+          </div>
+          <div class="tile tone-green">
+            <div class="tchip" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-trend"/></svg></div>
+            <span class="num" id="stat-traffic" data-count-up>30%</span>
+            <p>Average traffic increase</p>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+      <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 56C240 8 480 92 760 40S1260 10 1440 46V90H0Z" fill="#EEF4FF"/></svg>
+    </section>
 
-  <div class="stats-strip">
-    <div class="container">
-      <div class="stats-grid reveal">
-        <div class="stat-item">
-          <div class="stat-number" id="stat-years">4+</div>
-          <div class="stat-label">Years Experience</div>
+    <section class="sec s-ice" aria-labelledby="edu-title">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="eyebrow">Learning</span>
+          <h2 id="edu-title">Education</h2>
         </div>
-        <div class="stat-item">
-          <div class="stat-number" id="stat-clients">30+</div>
-          <div class="stat-label">Clients Served</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-number" id="stat-speed">40%</div>
-          <div class="stat-label">Avg Speed Boost</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-number" id="stat-traffic">30%</div>
-          <div class="stat-label">Avg Traffic Increase</div>
+        <div class="edu-grid" id="education-grid"></div>
+        <section class="sub-sec" hidden aria-labelledby="cert-title">
+          <h3 class="gl reveal" id="cert-title"><span class="pi tone-gold"><svg class="ic" aria-hidden="true"><use href="#i-award"/></svg></span>Certifications</h3>
+          <div class="edu-grid" id="certifications-grid"></div>
+        </section>
+      </div>
+      <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 38C300 90 560-10 900 40S1300 80 1440 26V90H0Z" fill="#FFF8F0"/></svg>
+    </section>
+
+    <section class="s-cta" aria-labelledby="cta-title">
+      <div class="wrap">
+        <div class="cta-box slim reveal">
+          <div>
+            <div class="cta-mark" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></div>
+            <h2 id="cta-title">Want to work together?</h2>
+            <p>Have a project idea or opportunity? I'd love to hear about it and discuss how I can help.</p>
+          </div>
+          <div class="btn-row">
+            <a href="/contact" class="btn btn-dark">Get In Touch <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a href="mailto:ebenezerajala1305@gmail.com" class="btn btn-white">Email Me <svg class="ic" aria-hidden="true"><use href="#i-send"/></svg></a>
+          </div>
         </div>
       </div>
-    </div>
-  </div>
-
-  <section class="section">
-    <div class="container">
-      <h2 class="section-title reveal">Education</h2>
-      <div class="edu-grid" id="education-grid"></div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container page-cta reveal">
-      <div class="page-cta-icon"><i class="fa-solid fa-handshake"></i></div>
-      <h2>Want to Work Together?</h2>
-      <p>Have a project idea or opportunity? I'd love to hear about it and discuss how I can help.</p>
-      <a href="/contact" class="btn btn-primary">Get In Touch <i class="fa-solid fa-arrow-right"></i></a>
-    </div>
-  </section>
+      <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46C220 100 430 0 720 44S1240 96 1440 30V90H0Z" fill="#0F2B5B"/></svg>
+    </section>
+  </main>
 
   <footer>
-    <div class="container">
-      <div class="footer-content">
-        <a href="/" class="logo">EA<span>.</span></a>
-        <p class="footer-copy">&copy; 2026 Ebenezer Ajala. All Rights Reserved.</p>
-        <div class="footer-links">
-          <a href="/about">About</a>
-          <a href="/projects">Projects</a>
-          <a href="/contact">Contact</a>
+    <div class="wrap">
+      <div class="fgrid">
+        <div class="fbrand">
+          <a href="/" class="logo" aria-label="Ebenezer Ajala, home">EA<span>.</span></a>
+          <p class="t1">Ebenezer Ajala</p>
+          <p class="flow"><span>Design</span><i aria-hidden="true">→</i><span>Build</span><i aria-hidden="true">→</i><span>Launch</span><i aria-hidden="true">→</i><span>Grow</span></p>
+          <p>Websites, interfaces and visual design for businesses, institutions and founders.</p>
+        </div>
+        <div class="fcol">
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="/about">About</a></li>
+            <li><a href="/skills">Skills</a></li>
+            <li><a href="/experience">Experience</a></li>
+            <li><a href="/projects">Projects</a></li>
+          </ul>
+        </div>
+        <div class="fcol">
+          <h3>Connect</h3>
+          <ul>
+            <li><a href="https://www.linkedin.com/in/ebenezer-ajala13" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://github.com/ImmaculateEben" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="mailto:ebenezerajala1305@gmail.com">Email</a></li>
+          </ul>
+        </div>
+        <div class="fcol">
+          <h3>Work with me</h3>
+          <ul>
+            <li><a href="/contact">Start a project</a></li>
+            <li><a href="assets/Ebenezer_O._Ajala_Resume.docx" download>Download resume</a></li>
+          </ul>
         </div>
       </div>
+      <p class="fcopy footer-copy">&copy; 2026 Ebenezer Ajala. All Rights Reserved.</p>
     </div>
+    <div class="kente dk bottom" aria-hidden="true"></div>
   </footer>
 
   <script src="assets/js/runtime-config.js?v=20260407"></script>
-  <script src="assets/js/theme.js?v=20260407"></script>
-  <script type="module" src="assets/js/main.js?v=20260407"></script>
+  <script type="module" src="assets/js/site.js?v=20261214"></script>
+  <script type="module" src="assets/js/main.js?v=20261204"></script>
 </body>
 </html>
-
