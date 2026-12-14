@@ -100,6 +100,20 @@ function decorateTestimonials() {
   });
 }
 
+// A resume uploaded in the admin replaces the bundled file on every download link.
+const RESUME_FILE = "Ebenezer_O._Ajala_Resume.docx";
+function applyResumeLinks(profile) {
+  let url = String(profile.resumeUrl || "").trim();
+  if (!/^https:\/\//i.test(url) && !/^data:application\/[\w.+-]+;base64,/i.test(url)) return;
+  if (/\/storage\/v1\/object\/public\//.test(url) && !/[?&]download=/.test(url)) {
+    url += (url.includes("?") ? "&" : "?") + "download=" + encodeURIComponent(profile.resumeFileName || "resume");
+  }
+  document.querySelectorAll(`a[href$="${RESUME_FILE}"], a[data-resume]`).forEach((link) => {
+    link.dataset.resume = "";
+    link.href = url;
+  });
+}
+
 function markProjectGrid() {
   const grid = document.getElementById("home-projects-grid");
   if (!grid) return;
@@ -120,6 +134,7 @@ document.addEventListener("ea:content", (event) => {
   });
   const badge = document.getElementById("availability-badge");
   if (badge) badge.dataset.available = profile.availableForFreelance === false ? "no" : "yes";
+  applyResumeLinks(profile);
 
   if (live) {
     markProjectGrid();

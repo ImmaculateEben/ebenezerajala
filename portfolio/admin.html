@@ -6,57 +6,53 @@
   <title>Admin Dashboard | Ebenezer Ajala</title>
   <meta name="description" content="Admin dashboard for managing portfolio content, messages, settings, and media.">
   <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="theme-color" content="#0F2B5B">
   <link rel="canonical" href="https://immaculatedesigns.com.ng/admin">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="manifest" href="site.webmanifest">
-  <script>
-    (function () {
-      try {
-        var theme = localStorage.getItem("ea_theme");
-        var resolvedTheme = theme === "light" || theme === "gold" || theme === "dark" ? theme : "light";
-        document.documentElement.setAttribute("data-theme", resolvedTheme);
-      } catch (error) {}
-    })();
-  </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261005" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="assets/css/style.css?v=20261005"></noscript>
-  <link rel="stylesheet" href="assets/css/admin.css?v=20260407" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="assets/css/admin.css?v=20260407"></noscript>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css"></noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Outfit:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css">
+  <link rel="stylesheet" href="assets/css/admin.css?v=20261214">
 </head>
 <body class="admin-body">
 
-  <!-- ===== LOGIN OVERLAY ===== -->
+  <!-- ===== LOGIN ===== -->
   <div id="admin-login-overlay" class="admin-login-overlay">
-    <div class="card-glass admin-login-card">
-      <button type="button" id="admin-login-close" class="admin-login-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
-      <div class="admin-login-icon"><i class="fa-solid fa-shield-halved"></i></div>
-      <h1 class="section-title" style="margin-bottom:.5rem;">Admin Access</h1>
-      <p class="section-subtitle" style="margin-bottom:1.5rem;">Sign in to manage your portfolio.</p>
+    <div class="admin-login-card">
+      <button type="button" id="admin-login-close" class="admin-login-close" aria-label="Back to the website"><i class="fa-solid fa-xmark"></i></button>
+      <svg class="admin-login-art" viewBox="0 0 180 130" aria-hidden="true">
+        <circle cx="130" cy="38" r="26" fill="#F2B33D"/>
+        <path d="M90 14l38 13v27c0 25-16 43-38 52-22-9-38-27-38-52V27z" fill="#2563EB"/>
+        <path d="M90 14l38 13v27c0 25-16 43-38 52z" fill="#1D4ED8"/>
+        <circle cx="90" cy="54" r="10" fill="#fff"/>
+        <path d="M85 59h10l3 19H82z" fill="#fff"/>
+        <path d="M12 122c0-8 6-14 14-14 2-7 9-11 17-10 6-7 19-6 23 3 8 0 14 6 14 14v7H12z" fill="#EEF4FF"/>
+        <path d="M118 122c0-6 5-10 10-10 2-5 7-8 12-7 5-4 13-3 15 3 6 0 10 4 10 10v4h-47z" fill="#FFF1D6"/>
+        <path d="M34 24l3.5 9 9 3.5-9 3.5-3.5 9-3.5-9-9-3.5 9-3.5z" fill="#EA7235"/>
+        <path d="M156 78l2.5 6.5 6.5 2.5-6.5 2.5-2.5 6.5-2.5-6.5-6.5-2.5 6.5-2.5z" fill="#EA7235"/>
+      </svg>
+      <h1 class="admin-login-title">Welcome back</h1>
+      <p class="admin-login-sub">Sign in to manage your portfolio.</p>
       <form id="admin-login-form" class="admin-form-grid">
         <div class="form-group">
           <label for="admin-email">Email</label>
           <div class="input-icon-wrap">
             <i class="fa-solid fa-envelope input-icon"></i>
-            <input type="email" id="admin-email" required placeholder="admin@example.com">
+            <input type="email" id="admin-email" required placeholder="name@company.com" autocomplete="username">
           </div>
         </div>
         <div class="form-group">
           <label for="admin-password">Password</label>
           <div class="input-icon-wrap">
             <i class="fa-solid fa-lock input-icon"></i>
-            <input type="password" id="admin-password" required placeholder="Your password">
+            <input type="password" id="admin-password" required placeholder="Your password" autocomplete="current-password">
             <button type="button" id="admin-pw-toggle" class="input-icon-end" aria-label="Toggle password visibility"><i class="fa-solid fa-eye"></i></button>
           </div>
         </div>
-        <button type="submit" id="admin-login-submit" class="btn btn-primary" style="justify-content:center;"><i class="fa-solid fa-right-to-bracket"></i> Sign In</button>
+        <button type="submit" id="admin-login-submit" class="btn btn-primary btn-block"><i class="fa-solid fa-right-to-bracket"></i> Sign In</button>
       </form>
       <div id="admin-login-error" class="admin-status is-error" hidden></div>
     </div>
@@ -65,7 +61,6 @@
   <!-- ===== DASHBOARD SHELL ===== -->
   <div id="admin-shell" class="admin-shell" hidden>
 
-    <!-- Mobile top bar -->
     <header class="admin-topbar">
       <button type="button" id="admin-menu-toggle" class="admin-menu-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
       <a href="/" class="logo">EA<span>.</span></a>
@@ -74,12 +69,13 @@
 
     <div id="admin-sidebar-backdrop" class="admin-sidebar-backdrop"></div>
 
-    <!-- Sidebar -->
     <aside id="admin-sidebar" class="admin-sidebar">
       <div class="admin-brand"><a href="/" class="logo">EA<span>.</span></a><p class="muted-copy">Portfolio CMS</p></div>
-      <nav class="admin-nav">
+      <nav class="admin-nav" aria-label="Dashboard sections">
+        <p class="admin-nav-label">Workspace</p>
         <button class="admin-nav-btn active" data-section="overview"><i class="fa-solid fa-gauge-high"></i><span>Overview</span></button>
         <button class="admin-nav-btn" data-section="messages"><i class="fa-solid fa-envelope"></i><span>Messages</span><span class="admin-nav-badge" id="nav-badge-messages"></span></button>
+        <p class="admin-nav-label">Content</p>
         <button class="admin-nav-btn" data-section="hero"><i class="fa-solid fa-bolt"></i><span>Hero Section</span></button>
         <button class="admin-nav-btn" data-section="profile"><i class="fa-solid fa-user-pen"></i><span>Profile / About</span></button>
         <button class="admin-nav-btn" data-section="projects"><i class="fa-solid fa-diagram-project"></i><span>Projects</span></button>
@@ -90,67 +86,95 @@
         <button class="admin-nav-btn" data-section="testimonials"><i class="fa-solid fa-quote-left"></i><span>Testimonials</span></button>
         <button class="admin-nav-btn" data-section="pages"><i class="fa-solid fa-file-lines"></i><span>Page Text</span></button>
         <button class="admin-nav-btn" data-section="media"><i class="fa-solid fa-images"></i><span>Media</span></button>
-        <button class="admin-nav-btn" data-section="settings"><i class="fa-solid fa-gear"></i><span>Settings</span></button>
-        <button class="admin-nav-btn" data-section="history"><i class="fa-solid fa-clock-rotate-left"></i><span>History</span></button>
+        <p class="admin-nav-label">Tools</p>
         <button class="admin-nav-btn" data-section="ai-writer"><i class="fa-solid fa-wand-magic-sparkles"></i><span>AI Writer</span></button>
+        <button class="admin-nav-btn" data-section="history"><i class="fa-solid fa-clock-rotate-left"></i><span>History</span></button>
+        <button class="admin-nav-btn" data-section="settings"><i class="fa-solid fa-gear"></i><span>Settings</span></button>
       </nav>
-      <div class="admin-sidebar-footer"><button type="button" id="admin-logout-btn" class="btn btn-outline btn-sm"><i class="fa-solid fa-right-from-bracket"></i> Log Out</button></div>
+      <div class="admin-sidebar-footer">
+        <a href="/" class="btn btn-ghost btn-sm" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> View site</a>
+        <button type="button" id="admin-logout-btn" class="btn btn-ghost btn-sm"><i class="fa-solid fa-right-from-bracket"></i> Log Out</button>
+      </div>
     </aside>
 
-    <!-- Main -->
     <main class="admin-main" id="admin-main">
       <div id="admin-runtime-banner" class="admin-runtime-banner"></div>
 
       <!-- ===== OVERVIEW ===== -->
       <section class="admin-section" data-panel="overview">
-        <div class="panel-header"><h1><i class="fa-solid fa-gauge-high"></i> Overview</h1><p>Portfolio health and quick actions.</p></div>
-        <div class="admin-grid cols-3" id="kpi-grid">
-          <div class="admin-card kpi"><div class="kpi-icon" style="--c:#3b82f6"><i class="fa-solid fa-folder-open"></i></div><div class="kpi-body"><span>Projects</span><strong id="kpi-projects">0</strong></div></div>
-          <div class="admin-card kpi"><div class="kpi-icon" style="--c:#a855f7"><i class="fa-solid fa-star"></i></div><div class="kpi-body"><span>Featured</span><strong id="kpi-featured">0</strong></div></div>
-          <div class="admin-card kpi"><div class="kpi-icon" style="--c:#f59e0b"><i class="fa-solid fa-envelope-open-text"></i></div><div class="kpi-body"><span>Unread</span><strong id="kpi-unread">0</strong></div></div>
-          <div class="admin-card kpi"><div class="kpi-icon" style="--c:#22c55e"><i class="fa-solid fa-comments"></i></div><div class="kpi-body"><span>Testimonials</span><strong id="kpi-testimonials">0</strong></div></div>
-          <div class="admin-card kpi"><div class="kpi-icon" style="--c:#06b6d4"><i class="fa-solid fa-at"></i></div><div class="kpi-body"><span>Email</span><strong id="kpi-email" class="kpi-small">&mdash;</strong></div></div>
-          <div class="admin-card kpi"><div class="kpi-icon" style="--c:#10b981"><i class="fa-solid fa-circle-check"></i></div><div class="kpi-body"><span>Status</span><strong id="kpi-availability">&mdash;</strong></div></div>
-        </div>
-        <div class="admin-card">
-          <h3><i class="fa-solid fa-bolt"></i> Quick Actions</h3>
-          <div class="admin-actions-row">
-            <button class="btn btn-primary btn-sm" data-jump="projects"><i class="fa-solid fa-plus"></i> New Project</button>
-            <button class="btn btn-outline btn-sm" data-jump="messages"><i class="fa-solid fa-inbox"></i> Inbox</button>
-            <button class="btn btn-outline btn-sm" data-jump="hero"><i class="fa-solid fa-pen"></i> Edit Hero</button>
-            <button class="btn btn-outline btn-sm" data-jump="profile"><i class="fa-solid fa-user-pen"></i> Profile</button>
-            <button class="btn btn-outline btn-sm" data-jump="ai-writer"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Writer</button>
+        <div class="admin-welcome">
+          <div class="admin-welcome-copy">
+            <span class="admin-eyebrow"><i class="fa-solid fa-sun"></i> Portfolio CMS</span>
+            <h1>Welcome back</h1>
+            <p>Add new work, answer messages and keep every page of your portfolio up to date.</p>
+            <div class="admin-actions-row">
+              <button class="btn btn-orange btn-sm" data-jump="projects"><i class="fa-solid fa-plus"></i> New Project</button>
+              <button class="btn btn-ghost btn-sm" data-jump="messages"><i class="fa-solid fa-inbox"></i> Inbox</button>
+              <button class="btn btn-ghost btn-sm" data-jump="hero"><i class="fa-solid fa-pen"></i> Edit Hero</button>
+              <button class="btn btn-ghost btn-sm" data-jump="profile"><i class="fa-solid fa-user-pen"></i> Profile</button>
+              <button class="btn btn-ghost btn-sm" data-jump="ai-writer"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Writer</button>
+            </div>
           </div>
+          <svg class="admin-welcome-art" viewBox="0 0 280 190" aria-hidden="true">
+            <circle cx="214" cy="50" r="34" fill="#F2B33D"/>
+            <rect x="58" y="50" width="160" height="104" rx="12" fill="#fff"/>
+            <rect x="69" y="61" width="138" height="82" rx="6" fill="#EEF4FF"/>
+            <rect x="84" y="116" width="16" height="20" rx="3" fill="#2563EB"/>
+            <rect x="108" y="102" width="16" height="34" rx="3" fill="#EA7235"/>
+            <rect x="132" y="108" width="16" height="28" rx="3" fill="#2563EB"/>
+            <rect x="156" y="88" width="16" height="48" rx="3" fill="#F2B33D"/>
+            <path d="M84 96l26-14 24 8 34-20" fill="none" stroke="#0F2B5B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="168" cy="70" r="5" fill="#EA7235"/>
+            <path d="M40 154h196l-12 14H52z" fill="#DCE7FD"/>
+            <rect x="238" y="130" width="24" height="24" rx="5" fill="#EA7235"/>
+            <path d="M262 136h4a6 6 0 0 1 0 12h-4" fill="none" stroke="#EA7235" stroke-width="4"/>
+            <path d="M245 122c-3-5 3-7 0-12M255 122c-3-5 3-7 0-12" stroke="#fff" stroke-opacity=".6" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M30 40l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#FFD58A"/>
+            <path d="M252 84l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="#fff" fill-opacity=".8"/>
+          </svg>
+        </div>
+        <div class="admin-grid cols-3" id="kpi-grid">
+          <button type="button" class="admin-card kpi tone-blue" data-jump="projects"><span class="kpi-icon"><i class="fa-solid fa-folder-open"></i></span><span class="kpi-body"><span>Projects</span><strong id="kpi-projects">0</strong></span></button>
+          <button type="button" class="admin-card kpi tone-gold" data-jump="projects"><span class="kpi-icon"><i class="fa-solid fa-star"></i></span><span class="kpi-body"><span>Featured</span><strong id="kpi-featured">0</strong></span></button>
+          <button type="button" class="admin-card kpi tone-orange" data-jump="messages"><span class="kpi-icon"><i class="fa-solid fa-envelope-open-text"></i></span><span class="kpi-body"><span>Unread</span><strong id="kpi-unread">0</strong></span></button>
+          <button type="button" class="admin-card kpi tone-berry" data-jump="testimonials"><span class="kpi-icon"><i class="fa-solid fa-comments"></i></span><span class="kpi-body"><span>Testimonials</span><strong id="kpi-testimonials">0</strong></span></button>
+          <button type="button" class="admin-card kpi tone-navy" data-jump="settings"><span class="kpi-icon"><i class="fa-solid fa-at"></i></span><span class="kpi-body"><span>Email</span><strong id="kpi-email" class="kpi-small">Not set</strong></span></button>
+          <button type="button" class="admin-card kpi tone-sky" data-jump="hero"><span class="kpi-icon"><i class="fa-solid fa-circle-check"></i></span><span class="kpi-body"><span>Status</span><strong id="kpi-availability">Checking</strong></span></button>
         </div>
       </section>
 
       <!-- ===== MESSAGES ===== -->
       <section class="admin-section" data-panel="messages" hidden>
         <div class="panel-header"><h1><i class="fa-solid fa-envelope"></i> Messages</h1><p>Review, mark read, or archive contact submissions.</p></div>
-        <div class="panel-split">
-          <div class="admin-card table-wrap"><table class="admin-table"><thead><tr><th>Name</th><th>Email</th><th>Subject</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="msg-tbody"></tbody></table></div>
-          <div class="admin-card" id="msg-detail"><p class="empty-hint">Select a message to view.</p></div>
+        <div class="panel-split wide-list">
+          <div class="admin-card">
+            <div class="table-tools">
+              <label class="table-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" id="msg-search" placeholder="Search name, email or subject" aria-label="Search messages" data-filter-table="msg-tbody"></label>
+            </div>
+            <div class="table-wrap"><table class="admin-table"><thead><tr><th>Name</th><th>Email</th><th>Subject</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="msg-tbody"></tbody></table></div>
+          </div>
+          <div class="admin-card msg-detail" id="msg-detail"><p class="empty-hint">Select a message to read it here.</p></div>
         </div>
       </section>
 
       <!-- ===== HERO ===== -->
       <section class="admin-section" data-panel="hero" hidden>
-        <div class="panel-header"><h1><i class="fa-solid fa-bolt"></i> Hero Section</h1><p>Edit the main banner &mdash; name, tagline, stats, social links.</p></div>
+        <div class="panel-header"><h1><i class="fa-solid fa-bolt"></i> Hero Section</h1><p>The homepage banner: name, tagline, stats and social links.</p></div>
         <div class="panel-split">
           <div class="admin-card">
             <form id="hero-form" class="admin-form-grid">
               <div class="form-row-2">
                 <div class="form-group"><label for="hero-name">Display Name</label><input type="text" id="hero-name" required></div>
-                <div class="form-group"><label for="hero-titles">Animated Titles <small>(comma-sep)</small></label><input type="text" id="hero-titles" required></div>
+                <div class="form-group"><label for="hero-titles">Animated Titles <small>(comma separated)</small></label><input type="text" id="hero-titles" required></div>
               </div>
-              <div class="form-group has-ai"><label for="hero-tagline">Tagline</label><textarea id="hero-tagline" rows="3"></textarea><button type="button" class="btn-ai-assist" data-target="hero-tagline" data-ctx="portfolio hero tagline"><i class="fa-solid fa-wand-magic-sparkles"></i></button></div>
+              <div class="form-group has-ai"><label for="hero-tagline">Tagline</label><textarea id="hero-tagline" rows="3"></textarea><button type="button" class="btn-ai-assist" data-target="hero-tagline" data-ctx="portfolio hero tagline" aria-label="Write with AI"><i class="fa-solid fa-wand-magic-sparkles"></i></button></div>
               <div class="form-row-2">
-                <div class="form-group"><label for="hero-years">Years Exp.</label><input type="text" id="hero-years"></div>
+                <div class="form-group"><label for="hero-years">Years Experience</label><input type="text" id="hero-years"></div>
                 <div class="form-group"><label for="hero-clients">Clients</label><input type="text" id="hero-clients"></div>
               </div>
               <div class="form-row-2">
-                <div class="form-group"><label for="hero-speed">Avg Speed &uarr;</label><input type="text" id="hero-speed"></div>
-                <div class="form-group"><label for="hero-traffic">Avg Traffic &uarr;</label><input type="text" id="hero-traffic"></div>
+                <div class="form-group"><label for="hero-speed">Avg Speed Gain</label><input type="text" id="hero-speed"></div>
+                <div class="form-group"><label for="hero-traffic">Avg Traffic Gain</label><input type="text" id="hero-traffic"></div>
               </div>
               <label class="check-label"><input type="checkbox" id="hero-available"> Available for new work</label>
               <div class="form-row-2">
@@ -158,26 +182,26 @@
                 <div class="form-group"><label for="hero-github-url">GitHub URL</label><input type="url" id="hero-github-url"></div>
               </div>
               <div class="form-group"><label for="hero-github-user">GitHub Username <small>(contributions graph)</small></label><input type="text" id="hero-github-user" placeholder="ImmaculateEben" maxlength="39" autocomplete="off" spellcheck="false"></div>
-              <button type="submit" class="btn btn-primary">Save Hero</button>
+              <div class="form-actions"><button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Hero</button></div>
             </form>
             <div id="hero-status" class="admin-status is-success" hidden></div>
           </div>
-          <div class="admin-card"><h3>Preview</h3><div id="hero-preview" class="preview-box"></div></div>
+          <div class="admin-card preview-card"><h3><i class="fa-solid fa-eye"></i> Preview</h3><div id="hero-preview" class="preview-box"></div></div>
         </div>
       </section>
 
       <!-- ===== PROFILE / ABOUT ===== -->
       <section class="admin-section" data-panel="profile" hidden>
-        <div class="panel-header"><h1><i class="fa-solid fa-user-pen"></i> Profile &amp; About</h1><p>Bio, profile image, contact details.</p></div>
+        <div class="panel-header"><h1><i class="fa-solid fa-user-pen"></i> Profile &amp; About</h1><p>Bio, profile image and contact details.</p></div>
         <div class="panel-split">
           <div class="admin-card">
             <form id="profile-form" class="admin-form-grid">
               <div class="form-group"><label for="profile-img-file">Profile Image</label><input type="file" id="profile-img-file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif"></div>
               <img id="profile-img-preview" class="admin-img-preview" src="assets/images/profile-placeholder.svg" alt="Profile">
               <div class="form-group has-ai">
-                <label for="profile-bio">Bio <small style="font-weight:400;opacity:.7">&mdash; press Enter twice to start a new paragraph</small></label>
+                <label for="profile-bio">Bio <small>(press Enter twice to start a new paragraph)</small></label>
                 <textarea id="profile-bio" rows="10"></textarea>
-                <button type="button" class="btn-ai-assist" data-target="profile-bio" data-ctx="professional multi-paragraph bio for a web developer"><i class="fa-solid fa-wand-magic-sparkles"></i></button>
+                <button type="button" class="btn-ai-assist" data-target="profile-bio" data-ctx="professional multi-paragraph bio for a web developer" aria-label="Write with AI"><i class="fa-solid fa-wand-magic-sparkles"></i></button>
               </div>
               <div class="form-row-2">
                 <div class="form-group"><label for="profile-location">Location</label><input type="text" id="profile-location"></div>
@@ -187,50 +211,61 @@
                 <div class="form-group"><label for="profile-phone1">Phone 1</label><input type="text" id="profile-phone1"></div>
                 <div class="form-group"><label for="profile-phone2">Phone 2</label><input type="text" id="profile-phone2"></div>
               </div>
-              <button type="submit" class="btn btn-primary">Save Profile</button>
+              <div class="form-actions"><button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Profile</button></div>
             </form>
             <div id="profile-status" class="admin-status is-success" hidden></div>
           </div>
-          <div class="admin-card"><h3>Preview</h3><img id="profile-preview-img" class="admin-img-preview" src="assets/images/profile-placeholder.svg" alt=""><div id="profile-preview" class="preview-box"></div></div>
+          <div class="admin-card preview-card"><h3><i class="fa-solid fa-eye"></i> Preview</h3><img id="profile-preview-img" class="admin-img-preview" src="assets/images/profile-placeholder.svg" alt=""><div id="profile-preview" class="preview-box"></div></div>
         </div>
       </section>
 
       <!-- ===== PROJECTS ===== -->
       <section class="admin-section" data-panel="projects" hidden>
-        <div class="panel-header"><h1><i class="fa-solid fa-diagram-project"></i> Projects</h1><p>Manage all portfolio projects.</p></div>
+        <div class="panel-header"><h1><i class="fa-solid fa-diagram-project"></i> Projects</h1><p>Manage every portfolio project.</p></div>
         <div class="panel-split">
-          <div class="admin-card table-wrap"><table class="admin-table"><thead><tr><th>Project</th><th>Category</th><th>Visibility</th><th>Actions</th></tr></thead><tbody id="proj-tbody"></tbody></table></div>
+          <div class="admin-card">
+            <div class="table-tools">
+              <label class="table-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" id="proj-search" placeholder="Search projects" aria-label="Search projects" data-filter-table="proj-tbody"></label>
+              <select id="proj-filter" aria-label="Filter projects" data-filter-table="proj-tbody">
+                <option value="">All projects</option>
+                <option value="published">Published</option>
+                <option value="draft">Drafts</option>
+                <option value="featured">Featured</option>
+              </select>
+            </div>
+            <div class="table-wrap"><table class="admin-table"><thead><tr><th>Project</th><th>Category</th><th>Visibility</th><th>Actions</th></tr></thead><tbody id="proj-tbody"></tbody></table></div>
+          </div>
           <div class="admin-card">
             <h3 id="proj-form-title">New Project</h3>
             <form id="proj-form" class="admin-form-grid">
               <input type="hidden" id="proj-id">
               <div class="form-group"><label for="proj-title">Title</label><input type="text" id="proj-title" required></div>
-              <div class="form-group has-ai"><label for="proj-short">Short Description</label><textarea id="proj-short" rows="3" required></textarea><button type="button" class="btn-ai-assist" data-target="proj-short" data-ctx="short project description, 1-2 sentences"><i class="fa-solid fa-wand-magic-sparkles"></i></button></div>
-              <div class="form-group has-ai"><label for="proj-long">Detailed Description <small>(HTML ok)</small></label><textarea id="proj-long" rows="8"></textarea><button type="button" class="btn-ai-assist" data-target="proj-long" data-ctx="detailed project case study"><i class="fa-solid fa-wand-magic-sparkles"></i></button></div>
+              <div class="form-group has-ai"><label for="proj-short">Short Description</label><textarea id="proj-short" rows="3" required></textarea><button type="button" class="btn-ai-assist" data-target="proj-short" data-ctx="short project description, 1-2 sentences" aria-label="Write with AI"><i class="fa-solid fa-wand-magic-sparkles"></i></button></div>
+              <div class="form-group has-ai"><label for="proj-long">Detailed Description <small>(HTML allowed)</small></label><textarea id="proj-long" rows="8"></textarea><button type="button" class="btn-ai-assist" data-target="proj-long" data-ctx="detailed project case study" aria-label="Write with AI"><i class="fa-solid fa-wand-magic-sparkles"></i></button></div>
               <div class="form-row-2">
                 <div class="form-group"><label for="proj-url">Live URL</label><input type="url" id="proj-url"></div>
                 <div class="form-group"><label for="proj-github">Source URL</label><input type="url" id="proj-github"></div>
               </div>
-              <div class="form-group"><label for="proj-category">Category</label><select id="proj-category"><option value="">— Select category —</option></select></div>
-              <div class="form-group"><label for="proj-tags">Tags <small>(comma-sep)</small></label><input type="text" id="proj-tags"></div>
-              <div class="form-row-2">
+              <div class="form-group"><label for="proj-category">Category</label><select id="proj-category"><option value="">Select category</option></select></div>
+              <div class="form-group"><label for="proj-tags">Tags <small>(comma separated)</small></label><input type="text" id="proj-tags"></div>
+              <div class="image-fields">
                 <div class="form-group">
-                  <label for="proj-feat-file">Featured Image <small>shown on cards &amp; project hero</small></label>
+                  <label for="proj-feat-file">Featured Image <small>(cards and project hero)</small></label>
                   <input type="file" id="proj-feat-file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif">
-                  <img id="proj-feat-preview" class="admin-img-preview" src="assets/images/project-placeholder.svg" alt="Featured" style="margin-top:.5rem">
+                  <img id="proj-feat-preview" class="admin-img-preview" src="assets/images/project-placeholder.svg" alt="Featured">
                 </div>
                 <div class="form-group">
-                  <label for="proj-gallery-files">Gallery Images <small>additional screenshots (multi-select)</small></label>
+                  <label for="proj-gallery-files">Gallery Images <small>(select several)</small></label>
                   <input type="file" id="proj-gallery-files" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" multiple>
-                  <div id="proj-gallery-preview" style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem"></div>
+                  <div id="proj-gallery-preview" class="gallery-preview"></div>
                 </div>
               </div>
               <div class="form-row-2">
-                <label class="check-label"><input type="checkbox" id="proj-published" checked> Published <small>(visible on website)</small></label>
+                <label class="check-label"><input type="checkbox" id="proj-published" checked> <span>Published <small>(visible on the website)</small></span></label>
                 <label class="check-label"><input type="checkbox" id="proj-featured"> Featured</label>
               </div>
-              <div class="admin-actions-row">
-                <button type="submit" class="btn btn-primary">Save Project</button>
+              <div class="admin-actions-row form-actions">
+                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Project</button>
                 <button type="button" id="proj-reset" class="btn btn-outline">New</button>
               </div>
             </form>
@@ -238,22 +273,20 @@
           </div>
         </div>
 
-        <!-- Featured Project Order -->
-        <div class="admin-card" style="margin-top:1.5rem">
+        <div class="admin-card stack-card">
           <h3><i class="fa-solid fa-arrow-up-1-9"></i> Featured Project Order</h3>
-          <p class="muted-copy" style="margin:.25rem 0 1rem">Drag or use the arrows to arrange how featured projects appear on the home page. The first item shows first.</p>
+          <p class="admin-helper-copy">Drag or use the arrows to set the order of featured projects on the homepage.</p>
           <div id="featured-order-list" class="featured-order-list"></div>
           <div id="featured-order-status" class="admin-status is-success" hidden></div>
         </div>
 
-        <!-- Filter Categories -->
-        <div class="admin-card" style="margin-top:1.5rem">
+        <div class="admin-card stack-card">
           <h3><i class="fa-solid fa-filter"></i> Project Filter Categories</h3>
-          <p class="muted-copy" style="margin:.25rem 0 1rem">These are the category buttons visitors see on the Projects page. Add labels that match your project tags so the filter works correctly.</p>
+          <p class="admin-helper-copy">The filter buttons visitors see on the Projects page. Match them to your project categories.</p>
           <div id="proj-cat-list" class="tag-chip-list"></div>
-          <div class="form-row-2" style="max-width:480px;margin-top:1rem">
+          <div class="inline-add">
             <div class="form-group"><label for="proj-cat-input">Add Category</label><input type="text" id="proj-cat-input" placeholder="e.g. WordPress"></div>
-            <div style="display:flex;align-items:flex-end"><button type="button" id="proj-cat-add-btn" class="btn btn-primary">Add</button></div>
+            <button type="button" id="proj-cat-add-btn" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Add</button>
           </div>
           <div id="proj-cat-status" class="admin-status is-success" hidden></div>
         </div>
@@ -261,32 +294,30 @@
 
       <!-- ===== SKILLS ===== -->
       <section class="admin-section" data-panel="skills" hidden>
-        <div class="panel-header"><h1><i class="fa-solid fa-layer-group"></i> Skills &amp; Tech</h1><p>Tech stack icons, technical skills, and soft skills.</p></div>
+        <div class="panel-header"><h1><i class="fa-solid fa-layer-group"></i> Skills &amp; Tech</h1><p>Tech stack icons, technical skills and soft skills.</p></div>
 
-        <!-- Tech Stack -->
         <div class="admin-card">
           <form id="skills-form" class="admin-form-grid">
             <div>
-              <label class="form-group-label">Homepage Tech Stack</label>
+              <label class="form-group-label" for="tech-search">Homepage Tech Stack</label>
               <input id="tech-search" type="search" placeholder="Filter by name or category&#x2026;">
               <div id="tech-selector" class="tech-selector-wrap"></div>
             </div>
-            <button type="submit" class="btn btn-primary">Save Tech Stack</button>
+            <div class="form-actions"><button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Tech Stack</button></div>
           </form>
           <div id="skills-status" class="admin-status is-success" hidden></div>
         </div>
 
-        <!-- Technical Skills Visual Manager -->
-        <div class="admin-card" style="margin-top:1.5rem">
+        <div class="admin-card stack-card">
           <h3><i class="fa-solid fa-code"></i> Technical Skills</h3>
-          <p class="muted-copy" style="margin:.25rem 0 1rem">Add skill groups shown on the Skills page. Each group has a category, icon, and comma-separated items.</p>
-          <div class="admin-card table-wrap" style="margin-bottom:1.25rem">
+          <p class="admin-helper-copy">Skill groups on the Skills page. Each group has a category, an icon and its items.</p>
+          <div class="table-wrap inset-table">
             <table class="admin-table">
               <thead><tr><th>Category</th><th>Icon</th><th>Items</th><th>Actions</th></tr></thead>
               <tbody id="tech-skill-tbody"></tbody>
             </table>
           </div>
-          <h4 id="tech-skill-form-title" style="margin-bottom:.85rem">Add Skill Group</h4>
+          <h4 id="tech-skill-form-title">Add Skill Group</h4>
           <form id="tech-skill-form" class="admin-form-grid">
             <input type="hidden" id="tech-skill-idx" value="-1">
             <div class="form-row-2">
@@ -300,26 +331,25 @@
                 </div>
               </div>
             </div>
-            <div class="form-group"><label for="tech-skill-items">Items <small>(comma-separated)</small></label><input type="text" id="tech-skill-items" placeholder="HTML, CSS, JavaScript, React&#x2026;"></div>
-            <div class="admin-actions-row">
-              <button type="submit" class="btn btn-primary">Save Group</button>
+            <div class="form-group"><label for="tech-skill-items">Items <small>(comma separated)</small></label><input type="text" id="tech-skill-items" placeholder="HTML, CSS, JavaScript, React&#x2026;"></div>
+            <div class="admin-actions-row form-actions">
+              <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Group</button>
               <button type="button" id="tech-skill-reset" class="btn btn-outline">New</button>
             </div>
           </form>
           <div id="tech-skill-status" class="admin-status is-success" hidden></div>
         </div>
 
-        <!-- Soft / Personal Skills (visual manager) -->
-        <div class="admin-card" style="margin-top:1.5rem">
+        <div class="admin-card stack-card">
           <h3><i class="fa-solid fa-person-rays"></i> Personal / Soft Skills</h3>
-          <p class="muted-copy" style="margin:.25rem 0 1rem">Add, edit, or remove personal skills shown on the Skills page.</p>
-          <div class="admin-card table-wrap" style="margin-bottom:1.25rem">
+          <p class="admin-helper-copy">Personal skills shown on the Skills page.</p>
+          <div class="table-wrap inset-table">
             <table class="admin-table">
               <thead><tr><th>Title</th><th>Icon</th><th>Description</th><th>Actions</th></tr></thead>
               <tbody id="soft-skill-tbody"></tbody>
             </table>
           </div>
-          <h4 id="soft-skill-form-title" style="margin-bottom:.85rem">Add Soft Skill</h4>
+          <h4 id="soft-skill-form-title">Add Soft Skill</h4>
           <form id="soft-skill-form" class="admin-form-grid">
             <input type="hidden" id="soft-skill-idx" value="-1">
             <div class="form-row-2">
@@ -333,9 +363,9 @@
                 </div>
               </div>
             </div>
-            <div class="form-group"><label for="soft-skill-desc">Description</label><textarea id="soft-skill-desc" rows="2" placeholder="One or two sentences describing this skill."></textarea></div>
-            <div class="admin-actions-row">
-              <button type="submit" class="btn btn-primary">Save Skill</button>
+            <div class="form-group"><label for="soft-skill-desc">Description</label><textarea id="soft-skill-desc" rows="2" placeholder="One or two sentences about this skill."></textarea></div>
+            <div class="admin-actions-row form-actions">
+              <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Skill</button>
               <button type="button" id="soft-skill-reset" class="btn btn-outline">New</button>
             </div>
           </form>
@@ -345,11 +375,11 @@
 
       <!-- ===== EXPERIENCE ===== -->
       <section class="admin-section" data-panel="experience" hidden>
-        <div class="panel-header"><h1><i class="fa-solid fa-briefcase"></i> Experience</h1><p>Roles, companies, dates, and highlights for the timeline.</p></div>
+        <div class="panel-header"><h1><i class="fa-solid fa-briefcase"></i> Experience</h1><p>Roles, companies, dates and highlights for the timeline.</p></div>
         <div class="panel-split">
-          <div class="admin-card table-wrap">
-            <table class="admin-table"><thead><tr><th>Role</th><th>Company</th><th>Period</th><th>Actions</th></tr></thead><tbody id="exp-tbody"></tbody></table>
-            <button type="button" id="exp-add" class="btn btn-outline btn-sm" style="margin-top:1rem"><i class="fa-solid fa-plus"></i> Add</button>
+          <div class="admin-card">
+            <div class="table-wrap"><table class="admin-table"><thead><tr><th>Role</th><th>Company</th><th>Period</th><th>Actions</th></tr></thead><tbody id="exp-tbody"></tbody></table></div>
+            <button type="button" id="exp-add" class="btn btn-outline btn-sm table-add"><i class="fa-solid fa-plus"></i> Add</button>
           </div>
           <div class="admin-card">
             <h3 id="exp-form-title">New Entry</h3>
@@ -360,17 +390,17 @@
                 <div class="form-group"><label for="exp-company">Company</label><input type="text" id="exp-company" required></div>
               </div>
               <div class="form-row-2">
-                <div class="form-group"><label for="exp-date">Period</label><input type="text" id="exp-date" placeholder="Jan 2024 &ndash; Present"></div>
+                <div class="form-group"><label for="exp-date">Period</label><input type="text" id="exp-date" placeholder="Jan 2024 - Present"></div>
                 <div class="form-group"><label for="exp-type">Type</label><input type="text" id="exp-type" placeholder="Full-time"></div>
               </div>
               <div class="form-row-2">
                 <div class="form-group"><label for="exp-badge">Badge</label><input type="text" id="exp-badge" placeholder="Current"></div>
                 <div class="form-group"><label for="exp-badge-cls">Badge Class</label><input type="text" id="exp-badge-cls" placeholder="badge-highlight"></div>
               </div>
-              <div class="form-group has-ai"><label for="exp-summary">Summary</label><textarea id="exp-summary" rows="3"></textarea><button type="button" class="btn-ai-assist" data-target="exp-summary" data-ctx="work experience summary for portfolio timeline"><i class="fa-solid fa-wand-magic-sparkles"></i></button></div>
+              <div class="form-group has-ai"><label for="exp-summary">Summary</label><textarea id="exp-summary" rows="3"></textarea><button type="button" class="btn-ai-assist" data-target="exp-summary" data-ctx="work experience summary for portfolio timeline" aria-label="Write with AI"><i class="fa-solid fa-wand-magic-sparkles"></i></button></div>
               <div class="form-group"><label for="exp-bullets">Bullets <small>(one per line)</small></label><textarea id="exp-bullets" rows="4" class="mono-ta"></textarea></div>
-              <div class="admin-actions-row">
-                <button type="submit" class="btn btn-primary">Save</button>
+              <div class="admin-actions-row form-actions">
+                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save</button>
                 <button type="button" id="exp-reset" class="btn btn-outline">New</button>
               </div>
             </form>
@@ -381,11 +411,11 @@
 
       <!-- ===== EDUCATION ===== -->
       <section class="admin-section" data-panel="education" hidden>
-        <div class="panel-header"><h1><i class="fa-solid fa-graduation-cap"></i> Education</h1><p>Degrees, certs, schools shown on the About page.</p></div>
+        <div class="panel-header"><h1><i class="fa-solid fa-graduation-cap"></i> Education</h1><p>Degrees, certificates and schools shown on the About page.</p></div>
         <div class="panel-split">
-          <div class="admin-card table-wrap">
-            <table class="admin-table"><thead><tr><th>Degree</th><th>School</th><th>Period</th><th>Icon</th><th>Actions</th></tr></thead><tbody id="edu-tbody"></tbody></table>
-            <button type="button" id="edu-add" class="btn btn-outline btn-sm" style="margin-top:1rem"><i class="fa-solid fa-plus"></i> Add</button>
+          <div class="admin-card">
+            <div class="table-wrap"><table class="admin-table"><thead><tr><th>Degree</th><th>School</th><th>Period</th><th>Icon</th><th>Actions</th></tr></thead><tbody id="edu-tbody"></tbody></table></div>
+            <button type="button" id="edu-add" class="btn btn-outline btn-sm table-add"><i class="fa-solid fa-plus"></i> Add</button>
           </div>
           <div class="admin-card">
             <h3 id="edu-form-title">New Entry</h3>
@@ -394,7 +424,7 @@
               <div class="form-group"><label for="edu-degree">Degree / Certificate</label><input type="text" id="edu-degree" required></div>
               <div class="form-group"><label for="edu-school">School / Institution</label><input type="text" id="edu-school" required></div>
               <div class="form-row-2">
-                <div class="form-group"><label for="edu-period">Period</label><input type="text" id="edu-period" placeholder="2020 &ndash; 2024"></div>
+                <div class="form-group"><label for="edu-period">Period</label><input type="text" id="edu-period" placeholder="2020 - 2024"></div>
                 <div class="form-group">
                   <label>Icon</label>
                   <div class="icon-pick-row">
@@ -404,8 +434,8 @@
                   </div>
                 </div>
               </div>
-              <div class="admin-actions-row">
-                <button type="submit" class="btn btn-primary">Save</button>
+              <div class="admin-actions-row form-actions">
+                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save</button>
                 <button type="button" id="edu-reset" class="btn btn-outline">New</button>
               </div>
             </form>
@@ -418,9 +448,9 @@
       <section class="admin-section" data-panel="certifications" hidden>
         <div class="panel-header"><h1><i class="fa-solid fa-certificate"></i> Certifications</h1><p>Professional certifications and credentials shown on the About page.</p></div>
         <div class="panel-split">
-          <div class="admin-card table-wrap">
-            <table class="admin-table"><thead><tr><th>Title</th><th>Issuer</th><th>Date</th><th>Icon</th><th>Actions</th></tr></thead><tbody id="cert-tbody"></tbody></table>
-            <button type="button" id="cert-add" class="btn btn-outline btn-sm" style="margin-top:1rem"><i class="fa-solid fa-plus"></i> Add</button>
+          <div class="admin-card">
+            <div class="table-wrap"><table class="admin-table"><thead><tr><th>Title</th><th>Issuer</th><th>Date</th><th>Icon</th><th>Actions</th></tr></thead><tbody id="cert-tbody"></tbody></table></div>
+            <button type="button" id="cert-add" class="btn btn-outline btn-sm table-add"><i class="fa-solid fa-plus"></i> Add</button>
           </div>
           <div class="admin-card">
             <h3 id="cert-form-title">New Certification</h3>
@@ -440,8 +470,8 @@
                 </div>
               </div>
               <div class="form-group"><label for="cert-url">Credential URL <small>(optional)</small></label><input type="url" id="cert-url" placeholder="https://..."></div>
-              <div class="admin-actions-row">
-                <button type="submit" class="btn btn-primary">Save</button>
+              <div class="admin-actions-row form-actions">
+                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save</button>
                 <button type="button" id="cert-reset" class="btn btn-outline">New</button>
               </div>
             </form>
@@ -454,7 +484,7 @@
       <section class="admin-section" data-panel="testimonials" hidden>
         <div class="panel-header"><h1><i class="fa-solid fa-quote-left"></i> Testimonials</h1><p>Client feedback shown on the homepage.</p></div>
         <div class="panel-split">
-          <div class="admin-card table-wrap"><table class="admin-table"><thead><tr><th>Client</th><th>Role</th><th>Published</th><th>Actions</th></tr></thead><tbody id="test-tbody"></tbody></table></div>
+          <div class="admin-card"><div class="table-wrap"><table class="admin-table"><thead><tr><th>Client</th><th>Role</th><th>Published</th><th>Actions</th></tr></thead><tbody id="test-tbody"></tbody></table></div></div>
           <div class="admin-card">
             <h3>Testimonial Editor</h3>
             <form id="test-form" class="admin-form-grid">
@@ -463,12 +493,12 @@
                 <div class="form-group"><label for="test-name">Name</label><input type="text" id="test-name" required></div>
                 <div class="form-group"><label for="test-role">Role / Company</label><input type="text" id="test-role"></div>
               </div>
-              <div class="form-group has-ai"><label for="test-content">Testimonial</label><textarea id="test-content" rows="5"></textarea><button type="button" class="btn-ai-assist" data-target="test-content" data-ctx="client testimonial for a web developer"><i class="fa-solid fa-wand-magic-sparkles"></i></button></div>
+              <div class="form-group has-ai"><label for="test-content">Testimonial</label><textarea id="test-content" rows="5"></textarea><button type="button" class="btn-ai-assist" data-target="test-content" data-ctx="client testimonial for a web developer" aria-label="Write with AI"><i class="fa-solid fa-wand-magic-sparkles"></i></button></div>
               <div class="form-group"><label for="test-img-file">Avatar</label><input type="file" id="test-img-file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif"></div>
               <img id="test-img-preview" class="admin-img-preview" src="assets/images/profile-placeholder.svg" alt="">
               <label class="check-label"><input type="checkbox" id="test-published" checked> Publish</label>
-              <div class="admin-actions-row">
-                <button type="submit" class="btn btn-primary">Save</button>
+              <div class="admin-actions-row form-actions">
+                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save</button>
                 <button type="button" id="test-reset" class="btn btn-outline">New</button>
               </div>
             </form>
@@ -479,16 +509,16 @@
 
       <!-- ===== PAGE TEXT ===== -->
       <section class="admin-section" data-panel="pages" hidden>
-        <div class="panel-header"><h1><i class="fa-solid fa-file-lines"></i> Page Text</h1><p>Edit static headings, subtitles, CTA copy, footer text.</p></div>
+        <div class="panel-header"><h1><i class="fa-solid fa-file-lines"></i> Page Text</h1><p>Headings, subtitles, call to action copy and footer text.</p></div>
         <div class="admin-card">
           <form id="pages-form" class="admin-form-grid">
-            <h3>Homepage Sections</h3>
+            <h3><i class="fa-solid fa-house"></i> Homepage Sections</h3>
             <div class="form-row-2">
               <div class="form-group"><label for="pg-hero-prefix">Hero Greeting Prefix</label><input type="text" id="pg-hero-prefix" placeholder="Hi, I'm"></div>
               <div class="form-group"><label for="pg-cta-title">CTA Title</label><input type="text" id="pg-cta-title" placeholder="Ready to bring your idea to life?"></div>
             </div>
-            <div class="form-group has-ai"><label for="pg-cta-body">CTA Body</label><textarea id="pg-cta-body" rows="2"></textarea><button type="button" class="btn-ai-assist" data-target="pg-cta-body" data-ctx="portfolio CTA paragraph, encouraging visitors"><i class="fa-solid fa-wand-magic-sparkles"></i></button></div>
-            <h3>Section Titles <small style="font-weight:400;color:var(--text-muted);font-size:.72rem">Wrap a word in *asterisks* to highlight it</small></h3>
+            <div class="form-group has-ai"><label for="pg-cta-body">CTA Body</label><textarea id="pg-cta-body" rows="2"></textarea><button type="button" class="btn-ai-assist" data-target="pg-cta-body" data-ctx="portfolio CTA paragraph, encouraging visitors" aria-label="Write with AI"><i class="fa-solid fa-wand-magic-sparkles"></i></button></div>
+            <h3 class="form-section-title"><i class="fa-solid fa-heading"></i> Section Titles <small>Wrap a word in *asterisks* to highlight it</small></h3>
             <div class="form-row-2">
               <div class="form-group"><label for="pg-about-title">About Title</label><input type="text" id="pg-about-title" placeholder="About *Me*"></div>
               <div class="form-group"><label for="pg-about-sub">About Subtitle</label><input type="text" id="pg-about-sub"></div>
@@ -501,9 +531,9 @@
               <div class="form-group"><label for="pg-feedback-title">Feedback Title</label><input type="text" id="pg-feedback-title" placeholder="Client *Feedback*"></div>
               <div class="form-group"><label for="pg-feedback-sub">Feedback Subtitle</label><input type="text" id="pg-feedback-sub"></div>
             </div>
-            <h3>Footer</h3>
+            <h3 class="form-section-title"><i class="fa-solid fa-shoe-prints"></i> Footer</h3>
             <div class="form-group"><label for="pg-footer">Footer Copyright</label><input type="text" id="pg-footer" placeholder="&copy; 2026 Ebenezer Ajala. All rights reserved."></div>
-            <button type="submit" class="btn btn-primary">Save Page Text</button>
+            <div class="form-actions"><button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Page Text</button></div>
           </form>
           <div id="pages-status" class="admin-status is-success" hidden></div>
         </div>
@@ -511,31 +541,34 @@
 
       <!-- ===== MEDIA ===== -->
       <section class="admin-section" data-panel="media" hidden>
-        <div class="panel-header"><h1><i class="fa-solid fa-images"></i> Media</h1><p>Upload images and documents.</p></div>
-        <div class="admin-card">
-          <div class="form-row-2">
-            <div>
-              <h4>Profile Image</h4>
-              <img id="media-profile-img" class="admin-img-preview" src="assets/images/profile-placeholder.svg" alt="Profile">
-              <input type="file" id="media-profile-file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" style="margin-top:0.75rem">
-              <button type="button" id="media-profile-save" class="btn btn-primary btn-sm" style="margin-top:0.5rem">Upload</button>
-            </div>
-            <div>
-              <h4>Resume / CV</h4>
-              <p class="muted-copy">Current: <a id="media-resume-link" href="assets/docs/resume.docx" target="_blank">resume.docx</a></p>
-              <input type="file" id="media-resume-file" accept=".pdf,.doc,.docx" style="margin-top:0.75rem">
-              <button type="button" id="media-resume-save" class="btn btn-primary btn-sm" style="margin-top:0.5rem">Upload</button>
-            </div>
+        <div class="panel-header"><h1><i class="fa-solid fa-images"></i> Media</h1><p>Your profile image and the resume visitors download.</p></div>
+        <div class="media-grid">
+          <div class="admin-card media-tile">
+            <h3><i class="fa-solid fa-user"></i> Profile Image</h3>
+            <img id="media-profile-img" class="admin-img-preview" src="assets/images/profile-placeholder.svg" alt="Profile">
+            <input type="file" id="media-profile-file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif">
+            <button type="button" id="media-profile-save" class="btn btn-primary btn-sm"><i class="fa-solid fa-upload"></i> Upload</button>
           </div>
-          <div id="media-status" class="admin-status is-success" hidden></div>
+          <div class="admin-card media-tile">
+            <h3><i class="fa-solid fa-file-arrow-down"></i> Resume / CV</h3>
+            <div class="resume-current">
+              <span class="resume-icon"><i class="fa-solid fa-file-lines"></i></span>
+              <div><span class="resume-label">Current file</span><a id="media-resume-link" href="assets/Ebenezer_O._Ajala_Resume.docx" target="_blank" rel="noopener">Ebenezer_O._Ajala_Resume.docx</a></div>
+            </div>
+            <input type="file" id="media-resume-file" accept=".pdf,.doc,.docx">
+            <p class="admin-helper-copy">PDF or Word, up to 10 MB. Every "Download resume" button on the site uses this file.</p>
+            <button type="button" id="media-resume-save" class="btn btn-primary btn-sm"><i class="fa-solid fa-upload"></i> Upload</button>
+          </div>
         </div>
+        <div id="media-status" class="admin-status is-success" hidden></div>
       </section>
 
       <!-- ===== SETTINGS ===== -->
       <section class="admin-section" data-panel="settings" hidden>
-        <div class="panel-header"><h1><i class="fa-solid fa-gear"></i> Settings</h1><p>Contact delivery, analytics, Search Console, backup &amp; restore.</p></div>
+        <div class="panel-header"><h1><i class="fa-solid fa-gear"></i> Settings</h1><p>Contact delivery, analytics, Search Console, backup and restore.</p></div>
         <div class="admin-card">
           <form id="settings-form" class="admin-form-grid">
+            <h3><i class="fa-solid fa-sliders"></i> General</h3>
             <div class="form-row-2">
               <div class="form-group"><label for="set-email">Contact Recipient Email</label><input type="email" id="set-email"></div>
               <div class="form-group"><label for="set-sender">Sender Name</label><input type="text" id="set-sender"></div>
@@ -550,41 +583,44 @@
             <div class="settings-rule-block">
               <div class="settings-rule-head">
                 <h3><i class="fa-solid fa-wand-magic-sparkles"></i> AI Writing Rules</h3>
-                <p class="admin-helper-copy">These rules are applied automatically to inline AI generation and the dedicated AI Writer.</p>
+                <p class="admin-helper-copy">Applied automatically to inline AI generation and the AI Writer.</p>
               </div>
               <div class="form-group">
                 <label for="set-ai-voice">Brand Voice Profile</label>
                 <textarea id="set-ai-voice" rows="5" placeholder="Describe the tone, positioning, proof style, pacing, and what the copy should consistently sound like."></textarea>
-                <p class="ai-field-note">Use this to define how your brand should sound across bios, headings, project case studies, testimonials, and CTAs.</p>
+                <p class="ai-field-note">How your brand should sound across bios, headings, case studies, testimonials and calls to action.</p>
               </div>
               <div class="form-row-2 settings-rule-grid">
                 <div class="form-group">
                   <label for="set-ai-blocked">Blocked Phrases</label>
                   <textarea id="set-ai-blocked" rows="5" placeholder="One phrase per line&#10;passionate about&#10;cutting-edge&#10;results-driven"></textarea>
-                  <p class="ai-field-note">Add generic phrases you never want the AI to use.</p>
+                  <p class="ai-field-note">Generic phrases the AI should never use.</p>
                 </div>
                 <div class="form-group">
                   <label for="set-ai-banned">Banned Claims</label>
                   <textarea id="set-ai-banned" rows="5" placeholder="One claim per line&#10;guaranteed results&#10;number one&#10;award-winning unless verified"></textarea>
-                  <p class="ai-field-note">Add claims the AI must avoid unless you have direct proof.</p>
+                  <p class="ai-field-note">Claims the AI must avoid unless you have direct proof.</p>
                 </div>
               </div>
             </div>
-            <button type="submit" class="btn btn-primary">Save Settings</button>
+            <div class="form-actions"><button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Settings</button></div>
           </form>
-          <div class="admin-actions-row" style="margin-top:1rem">
-            <button type="button" id="export-btn" class="btn btn-outline btn-sm"><i class="fa-solid fa-download"></i> Export</button>
-            <label class="btn btn-outline btn-sm" for="import-input"><i class="fa-solid fa-upload"></i> Import</label>
-            <input type="file" id="import-input" accept="application/json" hidden>
-            <button type="button" id="seed-btn" class="btn btn-outline btn-sm"><i class="fa-solid fa-rotate-left"></i> Restore Defaults</button>
+          <div class="backup-row">
+            <div><h4>Backup &amp; restore</h4><p class="admin-helper-copy">Download all content as JSON, load a backup, or go back to the starter content.</p></div>
+            <div class="admin-actions-row">
+              <button type="button" id="export-btn" class="btn btn-outline btn-sm"><i class="fa-solid fa-download"></i> Export</button>
+              <label class="btn btn-outline btn-sm" for="import-input"><i class="fa-solid fa-upload"></i> Import</label>
+              <input type="file" id="import-input" accept="application/json" hidden>
+              <button type="button" id="seed-btn" class="btn btn-outline btn-sm btn-danger-outline"><i class="fa-solid fa-rotate-left"></i> Restore Defaults</button>
+            </div>
           </div>
           <div id="settings-status" class="admin-status is-success" hidden></div>
         </div>
 
-        <div class="admin-card" style="margin-top:1.25rem">
+        <div class="admin-card stack-card">
           <h3><i class="fa-solid fa-magnifying-glass-chart"></i> Search Console</h3>
-          <p class="admin-helper-copy">Store verification meta tags, keep indexing notes, and run a sitemap submission check.</p>
-          <form id="search-console-form" class="admin-form-grid" style="margin-top:1rem">
+          <p class="admin-helper-copy">Verification meta tags, indexing notes and a sitemap submission check.</p>
+          <form id="search-console-form" class="admin-form-grid">
             <div class="form-group">
               <label for="set-sc-tags">Verification Tags</label>
               <textarea id="set-sc-tags" rows="5" placeholder='Paste one or more meta tags, for example: &lt;meta name="google-site-verification" content="..."&gt;'></textarea>
@@ -595,10 +631,10 @@
             </div>
             <div class="form-group">
               <label for="set-sc-notes">Indexing Notes</label>
-              <textarea id="set-sc-notes" rows="5" placeholder="Keep notes about indexing coverage, excluded URLs, or pages you want to submit next."></textarea>
+              <textarea id="set-sc-notes" rows="5" placeholder="Notes about indexing coverage, excluded URLs, or pages to submit next."></textarea>
             </div>
             <div class="admin-inline-between">
-              <p class="muted-copy" id="search-console-last-ping" style="margin:0">No sitemap submission has been checked yet.</p>
+              <p class="muted-copy" id="search-console-last-ping">No sitemap submission has been checked yet.</p>
               <div class="admin-actions-row">
                 <button type="submit" class="btn btn-primary btn-sm"><i class="fa-solid fa-floppy-disk"></i> Save Search Console</button>
                 <button type="button" id="search-console-ping-btn" class="btn btn-outline btn-sm"><i class="fa-solid fa-sitemap"></i> Ping Sitemap</button>
@@ -608,46 +644,44 @@
           <div id="search-console-status" class="admin-status is-success" hidden></div>
         </div>
 
-        <!-- Change Password -->
-        <div class="admin-card" style="margin-top:1.25rem">
-          <h3><i class="fa-solid fa-key"></i> Change Password</h3>
-          <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:1rem">Update your admin account password.</p>
-          <form id="change-pw-form" class="admin-form-grid" style="max-width:480px">
-            <div class="form-group">
-              <label for="pw-current">Current Password</label>
-              <div class="input-icon-wrap">
-                <i class="fa-solid fa-lock input-icon"></i>
-                <input type="password" id="pw-current" required placeholder="Enter current password">
-                <button type="button" class="input-icon-end pw-toggle" data-target="pw-current" aria-label="Toggle visibility"><i class="fa-solid fa-eye"></i></button>
+        <div class="settings-pair">
+          <div class="admin-card">
+            <h3><i class="fa-solid fa-key"></i> Change Password</h3>
+            <p class="admin-helper-copy">Update your admin account password.</p>
+            <form id="change-pw-form" class="admin-form-grid">
+              <div class="form-group">
+                <label for="pw-current">Current Password</label>
+                <div class="input-icon-wrap">
+                  <i class="fa-solid fa-lock input-icon"></i>
+                  <input type="password" id="pw-current" required placeholder="Current password" autocomplete="current-password">
+                  <button type="button" class="input-icon-end pw-toggle" data-target="pw-current" aria-label="Toggle visibility"><i class="fa-solid fa-eye"></i></button>
+                </div>
               </div>
-            </div>
-            <div class="form-group">
-              <label for="pw-new">New Password</label>
-              <div class="input-icon-wrap">
-                <i class="fa-solid fa-lock input-icon"></i>
-                <input type="password" id="pw-new" required placeholder="Enter new password" minlength="6">
-                <button type="button" class="input-icon-end pw-toggle" data-target="pw-new" aria-label="Toggle visibility"><i class="fa-solid fa-eye"></i></button>
+              <div class="form-group">
+                <label for="pw-new">New Password</label>
+                <div class="input-icon-wrap">
+                  <i class="fa-solid fa-lock input-icon"></i>
+                  <input type="password" id="pw-new" required placeholder="New password" minlength="6" autocomplete="new-password">
+                  <button type="button" class="input-icon-end pw-toggle" data-target="pw-new" aria-label="Toggle visibility"><i class="fa-solid fa-eye"></i></button>
+                </div>
               </div>
-            </div>
-            <div class="form-group">
-              <label for="pw-confirm">Confirm New Password</label>
-              <div class="input-icon-wrap">
-                <i class="fa-solid fa-lock input-icon"></i>
-                <input type="password" id="pw-confirm" required placeholder="Re-enter new password" minlength="6">
-                <button type="button" class="input-icon-end pw-toggle" data-target="pw-confirm" aria-label="Toggle visibility"><i class="fa-solid fa-eye"></i></button>
+              <div class="form-group">
+                <label for="pw-confirm">Confirm New Password</label>
+                <div class="input-icon-wrap">
+                  <i class="fa-solid fa-lock input-icon"></i>
+                  <input type="password" id="pw-confirm" required placeholder="Repeat the new password" minlength="6" autocomplete="new-password">
+                  <button type="button" class="input-icon-end pw-toggle" data-target="pw-confirm" aria-label="Toggle visibility"><i class="fa-solid fa-eye"></i></button>
+                </div>
               </div>
-            </div>
-            <button type="submit" class="btn btn-primary btn-sm"><i class="fa-solid fa-key"></i> Update Password</button>
-          </form>
-          <div id="change-pw-status" class="admin-status is-success" hidden></div>
-        </div>
+              <div class="form-actions"><button type="submit" class="btn btn-primary btn-sm"><i class="fa-solid fa-key"></i> Update Password</button></div>
+            </form>
+            <div id="change-pw-status" class="admin-status is-success" hidden></div>
+          </div>
 
-        <!-- Team & Access -->
-        <div class="admin-card" style="margin-top:1.25rem">
-          <h3><i class="fa-solid fa-users-gear"></i> Team &amp; Access</h3>
-          <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:1rem">Add approved emails to the real admin allowlist. New users receive an invite email and create their own password.</p>
-          <form id="invite-admin-form" class="admin-form-grid">
-            <div class="form-row-2">
+          <div class="admin-card">
+            <h3><i class="fa-solid fa-users-gear"></i> Team &amp; Access</h3>
+            <p class="admin-helper-copy">Invite people by email. They get an invite link and set their own password.</p>
+            <form id="invite-admin-form" class="admin-form-grid">
               <div class="form-group">
                 <label for="invite-email">Email Address</label>
                 <input type="email" id="invite-email" placeholder="colleague@example.com" required>
@@ -655,47 +689,45 @@
               <div class="form-group">
                 <label for="invite-role">Role</label>
                 <select id="invite-role">
-                  <option value="viewer">Viewer &mdash; read-only access</option>
-                  <option value="editor" selected>Editor &mdash; manage content</option>
-                  <option value="admin">Admin &mdash; full access</option>
+                  <option value="viewer">Viewer (read only)</option>
+                  <option value="editor" selected>Editor (manage content)</option>
+                  <option value="admin">Admin (full access)</option>
                 </select>
               </div>
-            </div>
-            <p class="admin-helper-copy">Passwords are no longer created in the browser. This form uses the secure invite flow backed by Supabase and the <code>admin_users</code> table.</p>
-            <div>
-              <button type="submit" class="btn btn-primary btn-sm"><i class="fa-solid fa-user-plus"></i> Send Invite</button>
-            </div>
-          </form>
-          <div id="invite-status" class="admin-status is-success" hidden></div>
-          <div id="admin-users-wrap" style="margin-top:1.25rem" hidden>
-            <h4 style="margin-bottom:.75rem">Current Admins</h4>
-            <div class="table-wrap">
-              <table class="admin-table" id="admin-users-table">
-                <thead>
-                  <tr>
-                    <th>Email</th>
-                    <th>Role</th>
-                    <th>Added</th>
-                    <th></th>
-                  </tr>
-                </thead>
-                <tbody id="admin-users-tbody"></tbody>
-              </table>
+              <div class="form-actions"><button type="submit" class="btn btn-primary btn-sm"><i class="fa-solid fa-user-plus"></i> Send Invite</button></div>
+            </form>
+            <div id="invite-status" class="admin-status is-success" hidden></div>
+            <div id="admin-users-wrap" class="admin-users-wrap" hidden>
+              <h4>Current Admins</h4>
+              <div class="table-wrap">
+                <table class="admin-table" id="admin-users-table">
+                  <thead>
+                    <tr>
+                      <th>Email</th>
+                      <th>Role</th>
+                      <th>Added</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-users-tbody"></tbody>
+                </table>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
+      <!-- ===== HISTORY ===== -->
       <section class="admin-section" data-panel="history" hidden>
-        <div class="panel-header"><h1><i class="fa-solid fa-clock-rotate-left"></i> Activity &amp; History</h1><p>Restore points, manual drafts, and recent admin actions.</p></div>
+        <div class="panel-header"><h1><i class="fa-solid fa-clock-rotate-left"></i> Activity &amp; History</h1><p>Restore points, manual drafts and recent admin actions.</p></div>
         <div class="panel-split">
           <div class="admin-card">
-            <div class="admin-inline-between">
-              <h3 style="margin-bottom:0">Version History</h3>
+            <div class="admin-inline-between card-head">
+              <h3>Version History</h3>
               <button type="button" id="versions-refresh-btn" class="btn btn-outline btn-sm"><i class="fa-solid fa-rotate"></i> Refresh</button>
             </div>
-            <p class="admin-helper-copy">Each content save creates a restore point before the new change is written. Use manual drafts when you want a named checkpoint.</p>
-            <form id="version-tools-form" class="admin-form-grid" style="margin-top:1rem">
+            <p class="admin-helper-copy">Every save creates a restore point first. Save a draft when you want a named checkpoint.</p>
+            <form id="version-tools-form" class="admin-form-grid">
               <div class="form-row-2">
                 <div class="form-group">
                   <label for="version-scope">Section</label>
@@ -715,7 +747,7 @@
               </div>
             </form>
             <div id="version-status" class="admin-status is-success" hidden></div>
-            <div class="table-wrap" style="margin-top:1.25rem">
+            <div class="table-wrap history-table">
               <table class="admin-table">
                 <thead>
                   <tr>
@@ -732,12 +764,12 @@
             </div>
           </div>
           <div class="admin-card">
-            <div class="admin-inline-between">
-              <h3 style="margin-bottom:0">Audit Log</h3>
+            <div class="admin-inline-between card-head">
+              <h3>Audit Log</h3>
               <button type="button" id="audit-refresh-btn" class="btn btn-outline btn-sm"><i class="fa-solid fa-rotate"></i> Refresh</button>
             </div>
-            <p class="admin-helper-copy">Content edits, settings changes, uploads, restores, and access updates are recorded here.</p>
-            <div class="table-wrap" style="margin-top:1rem">
+            <p class="admin-helper-copy">Content edits, settings changes, uploads, restores and access updates.</p>
+            <div class="table-wrap history-table">
               <table class="admin-table">
                 <thead>
                   <tr>
@@ -756,12 +788,12 @@
 
       <!-- ===== AI WRITER ===== -->
       <section class="admin-section" data-panel="ai-writer" hidden>
-        <div class="panel-header"><h1><i class="fa-solid fa-wand-magic-sparkles"></i> AI Writing Assistant</h1><p>Generate professional portfolio copy with AI.</p></div>
+        <div class="panel-header"><h1><i class="fa-solid fa-wand-magic-sparkles"></i> AI Writing Assistant</h1><p>Draft portfolio copy with AI, in your brand voice.</p></div>
         <div class="admin-card ai-writer-card">
           <div class="ai-writer-intro">
             <div>
               <h3>Smarter Drafting</h3>
-              <p>Describe the result you want and the assistant will automatically reuse the active field text and nearby form context when it helps.</p>
+              <p>Describe what you want. The assistant reuses the active field and nearby form values when they help.</p>
             </div>
             <div class="ai-context-badges" aria-hidden="true">
               <span>Active field text</span>
@@ -823,11 +855,11 @@
             </div>
             <div class="form-group">
               <label for="ai-context-notes">Extra Context / Requirements <small>(optional)</small></label>
-              <textarea id="ai-context-notes" rows="4" placeholder="Add hard requirements such as wording to avoid, details it must mention, desired CTA strength, or the style you want it to lean into."></textarea>
-              <p class="ai-field-note">Use this for must-have details and guardrails. Current field text and related form values are already pulled in automatically.</p>
+              <textarea id="ai-context-notes" rows="4" placeholder="Hard requirements: wording to avoid, details it must mention, CTA strength, or the style to lean into."></textarea>
+              <p class="ai-field-note">Must-have details and guardrails. The current field text and related form values are already included.</p>
             </div>
             <p id="ai-target-hint" class="ai-meta ai-target-meta" hidden></p>
-            <button type="submit" class="btn btn-primary" id="ai-gen-btn"><i class="fa-solid fa-wand-magic-sparkles"></i> Generate 3 Drafts</button>
+            <div class="form-actions"><button type="submit" class="btn btn-primary" id="ai-gen-btn"><i class="fa-solid fa-wand-magic-sparkles"></i> Generate 3 Drafts</button></div>
           </form>
           <div id="ai-output" class="ai-output-box" hidden>
             <div class="ai-output-head">
@@ -851,7 +883,7 @@
                 <div id="ai-diff" class="ai-diff"></div>
               </section>
             </div>
-            <div class="admin-actions-row ai-output-actions" style="margin-top:0.75rem">
+            <div class="admin-actions-row ai-output-actions">
               <button type="button" id="ai-copy" class="btn btn-outline btn-sm"><i class="fa-solid fa-copy"></i> Copy Selected Draft</button>
               <button type="button" id="ai-apply" class="btn btn-outline btn-sm"><i class="fa-solid fa-arrow-down"></i> Apply Selected Draft</button>
               <button type="button" id="ai-undo" class="btn btn-outline btn-sm"><i class="fa-solid fa-rotate-left"></i> Undo Last Replace</button>
@@ -865,16 +897,16 @@
     </main>
   </div>
 
-  <!-- ===== ICON PICKER MODAL ===== -->
+  <!-- ===== ICON PICKER ===== -->
   <div id="icon-picker-modal" class="icon-picker-overlay" hidden>
-    <div class="icon-picker-dialog">
+    <div class="icon-picker-dialog" role="dialog" aria-modal="true" aria-labelledby="icon-picker-heading">
       <div class="icon-picker-header">
-        <h4><i class="fa-solid fa-icons"></i> Pick an Icon</h4>
+        <h4 id="icon-picker-heading"><i class="fa-solid fa-icons"></i> Pick an Icon</h4>
         <div class="icon-picker-controls">
           <input type="search" id="icon-picker-search" placeholder="Search icons&#x2026;" autocomplete="off">
           <select id="icon-picker-cat"><option value="">All Categories</option></select>
         </div>
-        <button type="button" id="icon-picker-close" class="admin-login-close" style="position:static;margin-left:.5rem"><i class="fa-solid fa-xmark"></i></button>
+        <button type="button" id="icon-picker-close" class="icon-picker-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <p id="icon-picker-count" class="icon-picker-count"></p>
       <div id="icon-picker-grid" class="icon-picker-grid"></div>
@@ -882,7 +914,7 @@
   </div>
 
   <script src="assets/js/runtime-config.js?v=20260407"></script>
-  <script src="assets/js/theme.js?v=20260407"></script>
-  <script type="module" src="assets/js/admin.js?v=20260407"></script>
+  <script type="module" src="assets/js/admin.js?v=20261214"></script>
+  <script src="assets/js/admin-ui.js?v=20261214" defer></script>
 </body>
 </html>
