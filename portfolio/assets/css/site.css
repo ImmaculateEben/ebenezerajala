@@ -541,7 +541,11 @@ footer{background:var(--navy);color:#C3D0E8;position:relative;padding:80px 0 0}
 .sub-sec .gl{margin-bottom:24px}
 
 /* skills */
-.skills-container,.soft-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.soft-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.skills-container{display:flex;flex-wrap:wrap;justify-content:center;gap:24px}
+.skills-container>*{flex:0 1 calc((100% - 72px) / 4);min-width:0}
+/* Five or more groups sit three to a row, with a short last row centred */
+.skills-container:has(>:nth-child(5))>*{flex-basis:calc((100% - 48px) / 3)}
 .skill-category,.soft-skill-item{--c:#1D4ED8;--t:#DCE7FD;border-radius:var(--r);padding:28px 24px;box-shadow:var(--shadow);border:1px solid var(--line);transition:transform .25s,box-shadow .25s}
 .skill-category{background:var(--cream)}
 .soft-skill-item{background:#fff}
@@ -750,7 +754,8 @@ a.contact-channel-value:hover{color:var(--sun);text-decoration:underline}
   .phero-grid,.about-grid,.contact-layout,.pd-showcase-layout,.pd-content-grid,.e404{grid-template-columns:1fr}
   .phero-art{justify-self:center;max-width:480px}
   .pcard{max-width:560px;width:100%;justify-self:center}
-  .tgrid.four,.skills-container,.soft-grid,.edu-grid{grid-template-columns:repeat(2,1fr)}
+  .tgrid.four,.soft-grid,.edu-grid{grid-template-columns:repeat(2,1fr)}
+  .skills-container>*,.skills-container:has(>:nth-child(5))>*{flex-basis:calc((100% - 24px) / 2)}
   .pd-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .projects-grid>.project-card{flex-basis:calc((100% - 26px) / 2)}
   .pd-content-sidebar{position:static}
@@ -762,7 +767,8 @@ a.contact-channel-value:hover{color:var(--sun);text-decoration:underline}
   .phero h1{font-size:clamp(36px,10vw,46px)}
   .phero-lead{font-size:18px}
   .phero .btn-row .btn,.e404 .btn-row .btn{flex:1 1 100%}
-  .skills-container,.soft-grid,.edu-grid,.c-form-row,.project-nav-strip{grid-template-columns:1fr}
+  .soft-grid,.edu-grid,.c-form-row,.project-nav-strip{grid-template-columns:1fr}
+  .skills-container>*,.skills-container:has(>:nth-child(5))>*{flex-basis:100%}
   .projects-grid>.project-card{flex-basis:100%}
   .projects-toolbar{align-items:flex-start}
   .pd-gallery-grid{gap:12px}
