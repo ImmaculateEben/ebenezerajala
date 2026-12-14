@@ -15,9 +15,18 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Outfit:wght@500;600;700;800&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css">
-  <link rel="stylesheet" href="assets/css/admin.css?v=20261214">
+  <link rel="stylesheet" href="assets/css/admin.css?v=20261215c">
+  <script src="assets/js/admin-boot.js?v=20261215"></script>
 </head>
 <body class="admin-body">
+
+  <!-- ===== RESTORING A SIGNED-IN SESSION ===== -->
+  <div class="admin-login-overlay admin-boot" role="status" aria-live="polite">
+    <div class="admin-boot-card">
+      <span class="admin-boot-spinner" aria-hidden="true"></span>
+      <p>Opening your dashboard...</p>
+    </div>
+  </div>
 
   <!-- ===== LOGIN ===== -->
   <div id="admin-login-overlay" class="admin-login-overlay">
@@ -62,9 +71,9 @@
   <div id="admin-shell" class="admin-shell" hidden>
 
     <header class="admin-topbar">
-      <button type="button" id="admin-menu-toggle" class="admin-menu-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
       <a href="/" class="logo">EA<span>.</span></a>
       <span class="admin-topbar-title" id="topbar-title">Dashboard</span>
+      <button type="button" id="admin-menu-toggle" class="admin-menu-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
     </header>
 
     <div id="admin-sidebar-backdrop" class="admin-sidebar-backdrop"></div>
@@ -389,14 +398,74 @@
                 <div class="form-group"><label for="exp-role">Role</label><input type="text" id="exp-role" required></div>
                 <div class="form-group"><label for="exp-company">Company</label><input type="text" id="exp-company" required></div>
               </div>
-              <div class="form-row-2">
-                <div class="form-group"><label for="exp-date">Period</label><input type="text" id="exp-date" placeholder="Jan 2024 - Present"></div>
-                <div class="form-group"><label for="exp-type">Type</label><input type="text" id="exp-type" placeholder="Full-time"></div>
+              <input type="hidden" id="exp-date">
+              <div class="form-row-dates">
+                <div class="form-group">
+                  <label for="exp-start-month">Start date</label>
+                  <div class="date-pair">
+                    <select id="exp-start-month" aria-label="Start month"><option value="">Month</option></select>
+                    <select id="exp-start-year" aria-label="Start year"><option value="">Year</option></select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="exp-end-month">End date</label>
+                  <div class="date-pair">
+                    <select id="exp-end-month" aria-label="End month"><option value="">Month</option></select>
+                    <select id="exp-end-year" aria-label="End year"><option value="">Year</option></select>
+                  </div>
+                  <label class="check-label"><input type="checkbox" id="exp-current"> <span>I currently work here</span></label>
+                </div>
               </div>
+              <p id="exp-date-note" class="date-note" hidden></p>
               <div class="form-row-2">
-                <div class="form-group"><label for="exp-badge">Badge</label><input type="text" id="exp-badge" placeholder="Current"></div>
-                <div class="form-group"><label for="exp-badge-cls">Badge Class</label><input type="text" id="exp-badge-cls" placeholder="badge-highlight"></div>
+                <div class="form-group">
+                  <label for="exp-type">Type</label>
+                  <select id="exp-type">
+                    <option value="">Select type</option>
+                    <optgroup label="Work setting">
+                      <option>Onsite</option>
+                      <option>Remote</option>
+                      <option>Hybrid</option>
+                    </optgroup>
+                    <optgroup label="Employment">
+                      <option>Full-time</option>
+                      <option>Part-time</option>
+                      <option>Contract</option>
+                      <option>Freelance</option>
+                      <option>Internship</option>
+                      <option>Volunteer</option>
+                    </optgroup>
+                    <option value="__custom">Other</option>
+                  </select>
+                  <input type="text" id="exp-type-custom" class="custom-input" data-ai-skip="true" aria-label="Type" placeholder="Type" hidden>
+                </div>
+                <div class="form-group">
+                  <label for="exp-badge">Badge</label>
+                  <select id="exp-badge">
+                    <option value="">No badge</option>
+                    <option>Current</option>
+                    <option>NYSC</option>
+                    <option>Volunteer</option>
+                    <option>Freelance</option>
+                    <option>Contract</option>
+                    <option>Internship</option>
+                    <option value="__custom">Other</option>
+                  </select>
+                  <input type="text" id="exp-badge-custom" class="custom-input" data-ai-skip="true" aria-label="Badge text" placeholder="Badge text" hidden>
+                </div>
               </div>
+              <div class="form-group">
+                  <label for="exp-badge-cls">Badge colour</label>
+                  <div class="badge-colour-row">
+                    <select id="exp-badge-cls">
+                      <option value="badge-blue">Blue</option>
+                      <option value="badge-gold">Gold</option>
+                      <option value="badge-green">Green</option>
+                      <option value="badge-orange">Orange</option>
+                    </select>
+                    <span id="exp-badge-preview" class="badge-preview" aria-hidden="true" hidden></span>
+                  </div>
+                </div>
               <div class="form-group has-ai"><label for="exp-summary">Summary</label><textarea id="exp-summary" rows="3"></textarea><button type="button" class="btn-ai-assist" data-target="exp-summary" data-ctx="work experience summary for portfolio timeline" aria-label="Write with AI"><i class="fa-solid fa-wand-magic-sparkles"></i></button></div>
               <div class="form-group"><label for="exp-bullets">Bullets <small>(one per line)</small></label><textarea id="exp-bullets" rows="4" class="mono-ta"></textarea></div>
               <div class="admin-actions-row form-actions">
@@ -914,7 +983,7 @@
   </div>
 
   <script src="assets/js/runtime-config.js?v=20260407"></script>
-  <script type="module" src="assets/js/admin.js?v=20261215"></script>
-  <script src="assets/js/admin-ui.js?v=20261214" defer></script>
+  <script type="module" src="assets/js/admin.js?v=20261215c"></script>
+  <script src="assets/js/admin-ui.js?v=20261215" defer></script>
 </body>
 </html>

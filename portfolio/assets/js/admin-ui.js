@@ -182,9 +182,140 @@
     if (form && typeof form.requestSubmit === "function") form.requestSubmit();
   });
 
+  /* ---------- Experience form: dates and dropdowns ---------- */
+  // The site shows one line such as "Oct 2025 - Present"; the form builds it from month and year pickers.
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const CUSTOM = "__custom";
+
+  // Selects a saved value, adding it to the list first when it is not one of the options.
+  function selectValue(select, value) {
+    if (!select) return;
+    value = String(value ?? "").trim();
+    if (value && ![...select.options].some((o) => o.value === value)) {
+      const custom = [...select.options].find((o) => o.value === CUSTOM);
+      select.insertBefore(new Option(value, value), custom || null);
+    }
+    select.value = value;
+  }
+
+  // Reads "Oct 2025 - Present", "Apr 2025 - Mar 2026", "2019 - 2024" or "2024". Returns null for anything else.
+  function parsePeriod(text) {
+    const m = String(text || "").trim().match(
+      /^(?:([a-z]{3})[a-z]*\.?\s+)?(\d{4})(?:\s*(?:-|\u2013|\u2014|to)\s*(?:(present|current|now)|(?:([a-z]{3})[a-z]*\.?\s+)?(\d{4})))?$/i);
+    if (!m) return null;
+    const month = (word) => {
+      if (!word) return "";
+      const found = MONTHS.find((name) => name.toLowerCase() === word.toLowerCase());
+      return found || null;
+    };
+    const startMonth = month(m[1]);
+    const endMonth = month(m[4]);
+    if (startMonth === null || endMonth === null) return null;
+    return { startMonth, startYear: m[2], current: Boolean(m[3]), endMonth, endYear: m[5] || "" };
+  }
+
+  function setupExperienceForm() {
+    const form = document.getElementById("exp-form");
+    const el = (id) => document.getElementById(id);
+    if (!form || !el("exp-start-year")) return;
+    const date = el("exp-date");
+    const note = el("exp-date-note");
+    const current = el("exp-current");
+    const startMonth = el("exp-start-month");
+    const startYear = el("exp-start-year");
+    const endMonth = el("exp-end-month");
+    const endYear = el("exp-end-year");
+    const badge = el("exp-badge");
+    const colour = el("exp-badge-cls");
+    const preview = el("exp-badge-preview");
+    const pairs = [[el("exp-type"), el("exp-type-custom")], [badge, el("exp-badge-custom")]];
+    const dateFields = [startMonth, startYear, endMonth, endYear, current];
+
+    const thisYear = new Date().getFullYear();
+    [startMonth, endMonth].forEach((select) => MONTHS.forEach((m) => select.add(new Option(m, m))));
+    [startYear, endYear].forEach((select) => {
+      for (let y = thisYear + 1; y >= 1980; y--) select.add(new Option(String(y), String(y)));
+    });
+
+    const monthIndex = (select, fallback) => (select.value ? MONTHS.indexOf(select.value) : fallback);
+
+    function sync() {
+      endMonth.disabled = endYear.disabled = current.checked;
+      pairs.forEach(([select, input]) => { input.hidden = select.value !== CUSTOM; });
+
+      const label = badge.value === CUSTOM ? el("exp-badge-custom").value.trim() : badge.value;
+      colour.disabled = !label;
+      preview.hidden = !label;
+      preview.textContent = label;
+      preview.className = `badge-preview ${colour.value}`;
+
+      // Missing months count as January for the start and December for the end.
+      const start = startYear.value ? Number(startYear.value) * 12 + monthIndex(startMonth, 0) : null;
+      const end = !current.checked && endYear.value ? Number(endYear.value) * 12 + monthIndex(endMonth, 11) : null;
+      const hasEnd = current.checked || endYear.value;
+      startYear.setCustomValidity(hasEnd && !startYear.value ? "Pick a start year." : "");
+      endYear.setCustomValidity(start !== null && end !== null && end < start ? "The end date is before the start date." : "");
+    }
+
+    function compose() {
+      if (date.dataset.raw !== undefined) return date.dataset.raw;
+      if (!startYear.value) return "";
+      const start = [startMonth.value, startYear.value].filter(Boolean).join(" ");
+      const end = current.checked ? "Present" : endYear.value ? [endMonth.value, endYear.value].filter(Boolean).join(" ") : "";
+      return end ? `${start} - ${end}` : start;
+    }
+
+    function keepRaw(text) {
+      if (text) date.dataset.raw = text;
+      else delete date.dataset.raw;
+      note.hidden = !text;
+      note.textContent = text ? `Saved as "${text}". Pick dates above to replace it.` : "";
+    }
+
+    form.addEventListener("change", (event) => {
+      if (dateFields.includes(event.target)) keepRaw("");
+      const pair = pairs.find(([select]) => select === event.target);
+      if (pair && pair[0].value === CUSTOM) setTimeout(() => pair[1].focus());
+      sync();
+    });
+    form.addEventListener("input", sync);
+
+    // admin.js fires this after filling the form with an entry to edit.
+    form.addEventListener("entry:load", (event) => {
+      const entry = event.detail || {};
+      const period = parsePeriod(entry.date);
+      selectValue(startMonth, period?.startMonth);
+      selectValue(startYear, period?.startYear);
+      selectValue(endMonth, period?.endMonth);
+      selectValue(endYear, period?.endYear);
+      current.checked = Boolean(period?.current);
+      keepRaw(period ? "" : String(entry.date || "").trim());
+      selectValue(el("exp-type"), entry.type);
+      selectValue(badge, entry.badge);
+      selectValue(colour, entry.badgeClass || "badge-blue");
+      pairs.forEach(([, input]) => { input.value = ""; });
+      sync();
+    });
+
+    form.addEventListener("reset", () => setTimeout(() => { keepRaw(""); sync(); }));
+
+    // Runs before admin.js reads the form, so it saves the built date and any typed-in values.
+    document.addEventListener("submit", (event) => {
+      if (event.target !== form) return;
+      date.value = compose();
+      pairs.forEach(([select, input]) => {
+        if (select.value === CUSTOM) selectValue(select, input.value);
+      });
+      sync();
+    }, true);
+
+    sync();
+  }
+
   function init() {
     ["proj-tbody", "msg-tbody"].forEach(setupTableFilter);
     TRACKED.map((id) => document.getElementById(id)).filter(Boolean).forEach(setupDirtyTracking);
+    setupExperienceForm();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

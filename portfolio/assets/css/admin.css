@@ -61,6 +61,15 @@ button{font:inherit}
 .admin-login-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:28px 18px 76px;overflow:auto;background:radial-gradient(circle at 0 100%,#E6EEFF 0 300px,transparent 301px),var(--cream)}
 .admin-login-overlay::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:var(--sunny);top:-250px;right:-170px}
 .admin-login-overlay::after{content:"";position:absolute;left:0;right:0;bottom:0;height:44px;background:var(--kente) repeat-x center/auto 44px}
+/* Loader shown instead of the sign-in box while a saved session is being confirmed */
+.admin-login-overlay.admin-boot{display:none}
+.admin-restoring .admin-login-overlay.admin-boot{display:flex}
+.admin-restoring #admin-login-overlay{visibility:hidden}
+.admin-boot-card{position:relative;z-index:1;display:flex;align-items:center;gap:14px;padding:18px 24px;background:#fff;border:1px solid var(--line);border-radius:999px;box-shadow:0 24px 60px rgba(15,43,91,.12)}
+.admin-boot-card p{margin:0;font:600 16px var(--head);color:var(--navy)}
+.admin-boot-spinner{width:22px;height:22px;flex:none;border-radius:50%;border:3px solid #DCE6F7;border-top-color:var(--blue);animation:admin-boot-spin .8s linear infinite}
+@keyframes admin-boot-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.admin-boot-spinner{animation-duration:2.4s}}
 .admin-login-card{position:relative;z-index:1;width:min(440px,100%);margin:auto;background:#fff;border:1px solid var(--line);border-radius:28px;padding:34px 32px 30px;box-shadow:0 24px 60px rgba(15,43,91,.12)}
 .admin-login-art{display:block;width:170px;height:auto;margin:0 auto 12px}
 .admin-login-title{font-size:30px;font-weight:800;text-align:center;margin:0 0 6px;letter-spacing:-.01em}
@@ -160,7 +169,7 @@ button{font:inherit}
 .admin-body :is(input,select,textarea):focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(37,99,235,.14)}
 .admin-body :is(input,textarea)::placeholder{color:#9AA2B2}
 .admin-body textarea{resize:vertical}
-.admin-body select{appearance:none;-webkit-appearance:none;padding-right:42px;background:#fff var(--chev) no-repeat right 14px center/16px;cursor:pointer}
+.admin-body select:not([multiple]){appearance:none;-webkit-appearance:none;padding-right:42px;background:#fff var(--chev) no-repeat right 14px center/16px;cursor:pointer}
 .admin-body select:disabled{background-color:var(--sand);cursor:not-allowed;opacity:.7}
 .admin-body input[type=file]{width:100%;padding:8px;border:2px dashed var(--line-2);border-radius:var(--rad);background:var(--cream);color:var(--muted);font:inherit;font-size:14px;cursor:pointer}
 .admin-body input[type=file]::file-selector-button{margin-right:12px;padding:8px 16px;border:0;border-radius:999px;background:var(--navy);color:#fff;font:600 13.5px var(--head);cursor:pointer}
@@ -171,6 +180,20 @@ button{font:inherit}
 .check-label:has(input:checked){border-color:#C7D7FB;background:var(--ice)}
 .check-label input[type=checkbox]{width:18px;height:18px;flex:none;accent-color:var(--blue);margin:0}
 .check-label small{color:var(--muted)}
+/* Experience form: month and year pickers, custom values, badge preview */
+.form-row-dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.date-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.form-group .check-label{margin-top:4px;font:500 15px var(--body);color:inherit}
+.custom-input{margin-top:4px}
+.date-note{margin:-6px 0 0;font-size:13.5px;color:var(--muted)}
+.badge-colour-row{display:flex;align-items:center;gap:12px}
+.badge-colour-row select{flex:0 1 240px;min-width:0}
+.badge-colour-row select:disabled{opacity:.55;cursor:not-allowed}
+.badge-preview{flex:none;max-width:50%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 12px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;border-radius:999px;background:#E6EEFF;color:var(--blue-t)}
+.badge-preview[hidden]{display:none}
+.badge-preview.badge-gold{background:#FFF0CB;color:var(--gold-t)}
+.badge-preview.badge-green{background:#DDF3D6;color:#2F7A1F}
+.badge-preview.badge-orange{background:#FFE8D8;color:var(--orange-t)}
 .inline-add{display:flex;align-items:flex-end;gap:12px;max-width:520px;margin-top:18px}
 .inline-add .form-group{flex:1}
 
