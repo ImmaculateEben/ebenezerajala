@@ -230,10 +230,85 @@ function markProjectGrid() {
   grid.dataset.count = String(grid.querySelectorAll(".project-card:not(.is-clone)").length);
 }
 
+// Structured data for the pages whose content comes from the database: the project list and
+// each project page. Search engines read it once the page script has run.
+function setStructuredData(key, data) {
+  let node = document.head.querySelector(`script[data-ld="${key}"]`);
+  if (!data) {
+    node?.remove();
+    return;
+  }
+  if (!node) {
+    node = document.createElement("script");
+    node.type = "application/ld+json";
+    node.dataset.ld = key;
+    document.head.appendChild(node);
+  }
+  node.textContent = JSON.stringify(data).replace(/</g, "\\u003c");
+}
+
+function describeProjects(content, projects) {
+  const onList = document.getElementById("projects-container");
+  const onDetail = document.getElementById("project-detail");
+  if (!onList && !onDetail) return;
+  const site = String(content?.settings?.siteUrl || "https://immaculatedesigns.com.ng").replace(/\/+$/, "");
+  const published = (projects || []).filter((p) => p && p.title && p.published !== false);
+  const pageOf = (p) => `${site}/project?id=${encodeURIComponent(p.id)}`;
+
+  if (onList) {
+    setStructuredData("projects", published.length ? {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "@id": `${site}/projects#list`,
+      name: "Projects by Ebenezer Ajala",
+      numberOfItems: published.length,
+      itemListElement: published.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.title, url: pageOf(p) })),
+    } : null);
+    return;
+  }
+
+  const id = new URLSearchParams(window.location.search).get("id");
+  const project = published.find((p) => p.id === id);
+  if (!project) {
+    setStructuredData("project", null);
+    return;
+  }
+  const page = pageOf(project);
+  const work = {
+    "@type": "CreativeWork",
+    "@id": `${page}#project`,
+    name: project.title,
+    headline: project.title,
+    mainEntityOfPage: page,
+    url: project.url || page,
+    creator: { "@id": `${site}/#person` },
+  };
+  if (project.shortDesc) work.description = project.shortDesc;
+  if (project.featuredImage || project.image) work.image = project.featuredImage || project.image;
+  if (project.category) work.genre = project.category;
+  if (project.tags?.length) work.keywords = project.tags.join(", ");
+  setStructuredData("project", {
+    "@context": "https://schema.org",
+    "@graph": [
+      work,
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${site}/` },
+          { "@type": "ListItem", position: 2, name: "Projects", item: `${site}/projects` },
+          { "@type": "ListItem", position: 3, name: project.title, item: page },
+        ],
+      },
+    ],
+  });
+}
+
 document.addEventListener("ea:content", (event) => {
-  const { content, live } = event.detail || {};
+  const { content, projects, live } = event.detail || {};
   const profile = content?.profile || {};
   const technical = content?.skills?.technical || [];
+
+  if (live) describeProjects(content, projects);
 
   renderOnce("chips", technical, renderHeroChips);
   renderOnce("skills", technical, renderSkillCards);

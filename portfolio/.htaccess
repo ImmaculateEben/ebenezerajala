@@ -3,15 +3,26 @@ Options -Indexes
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # Force HTTPS
-  RewriteCond %{HTTPS} off
-  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  # One address for every page: HTTPS and no www, in a single hop.
+  # Certificate checks under /.well-known are left alone.
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+
+  # /index.html -> / and /about.html -> /about, only when asked for directly,
+  # so search engines never see the same page under two addresses.
+  RewriteCond %{THE_REQUEST} ^[A-Z]+\s/+([^\s?]*/)?index\.html[\s?] [NC]
+  RewriteRule ^ /%1 [L,R=301]
+  RewriteCond %{THE_REQUEST} ^[A-Z]+\s/+([^\s?]+)\.html[\s?] [NC]
+  RewriteRule ^ /%1 [L,R=301]
 
   # Remove trailing slash (except root)
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule ^(.*)/$ /$1 [L,R=301]
 
-  # Serve clean URLs — /about → /about.html
+  # Serve clean URLs: /about is answered by /about.html
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{DOCUMENT_ROOT}/%{REQUEST_URI}.html -f
