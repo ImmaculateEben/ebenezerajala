@@ -20,18 +20,6 @@ function renderOnce(key, data, draw) {
   draw(data);
 }
 
-function renderHeroChips(technical) {
-  const list = document.getElementById("home-hero-chips");
-  if (!list || !technical.length) return;
-  list.innerHTML = technical
-    .slice(0, 6)
-    .map(
-      (cat, i) =>
-        `<li><span class="pi tone-${tone(i)}"><i class="${esc(cat.icon || "fa-solid fa-code")}" aria-hidden="true"></i></span>${esc(cat.category)}</li>`
-    )
-    .join("");
-}
-
 // Each card shows a few items; the rest are a link away on the skills page, so the cards stay short.
 const SKILL_ITEMS_SHOWN = 4;
 
@@ -56,11 +44,108 @@ function renderSkillCards(technical) {
   setupSkillStrip(grid);
 }
 
-// The "What I do" cards drift left to right in an endless loop when they are wider than the page.
+// The "What I do" cards drift right to left in an endless loop when they are wider than the page.
 // It moves the strip's own scroll position, so people can still swipe or drag it; it pauses on
 // hover, focus and touch, and picks up again a moment after someone lets go.
 const SKILL_SPEED = 28; // pixels per second
 const SKILL_RESUME_MS = 2500;
+const DRAG_THRESHOLD = 5; // pixels a mouse must move before a press counts as a drag
+
+// Touch and trackpads scroll the strip natively; a mouse needs click and drag. A quick flick glides on
+// for a moment, and a drag never counts as a click on a link inside the strip. `wrap` (when the strip
+// loops) keeps the position within one set of cards, so dragging never reaches an end.
+function enableDragScroll(grid, wrap) {
+  let pressed = false;
+  let dragging = false;
+  let dragged = false;
+  let startX = 0;
+  let startScroll = 0;
+  let lastX = 0;
+  let lastTime = 0;
+  let velocity = 0; // scroll pixels per millisecond
+  let glide = 0;
+
+  const place = (x) => {
+    const target = wrap ? wrap(x) : x;
+    grid.scrollLeft = Math.round(target);
+    return target - x; // how far wrapping moved it
+  };
+  const onDown = (e) => {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    cancelAnimationFrame(glide);
+    pressed = true;
+    dragging = false;
+    dragged = false;
+    startX = lastX = e.clientX;
+    startScroll = grid.scrollLeft;
+    lastTime = e.timeStamp;
+    velocity = 0;
+  };
+  const onMove = (e) => {
+    if (!pressed) return;
+    const dx = e.clientX - startX;
+    if (!dragging) {
+      if (Math.abs(dx) < DRAG_THRESHOLD) return;
+      dragging = dragged = true;
+      grid.setPointerCapture(e.pointerId);
+      grid.classList.add("is-dragging");
+      window.getSelection()?.removeAllRanges();
+    }
+    const dt = e.timeStamp - lastTime;
+    if (dt > 0) velocity = 0.8 * ((lastX - e.clientX) / dt) + 0.2 * velocity;
+    lastX = e.clientX;
+    lastTime = e.timeStamp;
+    startScroll += place(startScroll - dx);
+  };
+  const onUp = (e) => {
+    if (!pressed) return;
+    pressed = false;
+    if (!dragging) return;
+    dragging = false;
+    grid.classList.remove("is-dragging");
+    if (grid.hasPointerCapture(e.pointerId)) grid.releasePointerCapture(e.pointerId);
+    if (reduceMotion || e.timeStamp - lastTime > 80) return; // the mouse had stopped before letting go
+    let v = velocity;
+    let x = grid.scrollLeft;
+    let prev = performance.now();
+    const coast = (now) => {
+      const dt = Math.min(now - prev, 64);
+      prev = now;
+      v *= Math.pow(0.94, dt / 16);
+      if (Math.abs(v) < 0.02) return;
+      x += v * dt;
+      x += place(x);
+      glide = requestAnimationFrame(coast);
+    };
+    glide = requestAnimationFrame(coast);
+  };
+  // After a drag, the click that ends it must not open a link in the strip.
+  const onClick = (e) => {
+    if (!dragged) return;
+    dragged = false;
+    e.preventDefault();
+    e.stopPropagation();
+  };
+  const noNativeDrag = (e) => e.preventDefault(); // links would otherwise be dragged out as a ghost image
+
+  grid.classList.add("is-draggable");
+  grid.addEventListener("pointerdown", onDown);
+  grid.addEventListener("pointermove", onMove);
+  grid.addEventListener("pointerup", onUp);
+  grid.addEventListener("pointercancel", onUp);
+  grid.addEventListener("click", onClick, true);
+  grid.addEventListener("dragstart", noNativeDrag);
+  return () => {
+    cancelAnimationFrame(glide);
+    grid.classList.remove("is-draggable", "is-dragging");
+    grid.removeEventListener("pointerdown", onDown);
+    grid.removeEventListener("pointermove", onMove);
+    grid.removeEventListener("pointerup", onUp);
+    grid.removeEventListener("pointercancel", onUp);
+    grid.removeEventListener("click", onClick, true);
+    grid.removeEventListener("dragstart", noNativeDrag);
+  };
+}
 
 function setupSkillStrip(grid) {
   grid._stopStrip?.();
@@ -76,6 +161,14 @@ function setupSkillStrip(grid) {
   grid.classList.toggle("is-moving", moving && !reduceMotion);
   if (!moving || reduceMotion) {
     grid.scrollLeft = 0;
+    if (moving) {
+      // Too wide to fit but not moving on its own: it can still be dragged.
+      const stopDrag = enableDragScroll(grid, null);
+      grid._stopStrip = () => {
+        stopDrag();
+        delete grid._stopStrip;
+      };
+    }
     return;
   }
 
@@ -85,7 +178,7 @@ function setupSkillStrip(grid) {
   track.appendChild(copy);
   const loop = copy.offsetLeft - group.offsetLeft; // one set of cards plus the gap after it
 
-  // Content moving right means the scroll position counts down; it wraps by one set of cards.
+  // Content moving left means the scroll position counts up; it wraps by one set of cards.
   let pos = loop;
   let shown = -1;
   let last = 0;
@@ -104,7 +197,7 @@ function setupSkillStrip(grid) {
     last = time;
     if (hovering || !inView || document.hidden || time < holdUntil) return;
     if (Math.abs(grid.scrollLeft - shown) > 1) pos = grid.scrollLeft; // someone scrolled it
-    pos = wrap(pos - (SKILL_SPEED * dt) / 1000);
+    pos = wrap(pos + (SKILL_SPEED * dt) / 1000);
     grid.scrollLeft = Math.round(pos);
     shown = grid.scrollLeft;
   };
@@ -126,9 +219,11 @@ function setupSkillStrip(grid) {
   grid.addEventListener("focusout", onBlur);
   seen.observe(grid);
   frame = requestAnimationFrame(step);
+  const stopDrag = enableDragScroll(grid, wrap);
 
   grid._stopStrip = () => {
     cancelAnimationFrame(frame);
+    stopDrag();
     seen.disconnect();
     grid.removeEventListener("pointerenter", onEnter);
     grid.removeEventListener("pointerleave", onLeave);
@@ -315,7 +410,6 @@ document.addEventListener("ea:content", (event) => {
 
   if (live) describeProjects(content, projects);
 
-  renderOnce("chips", technical, renderHeroChips);
   renderOnce("skills", technical, renderSkillCards);
   renderOnce("experience", content?.experience || [], renderExperiencePath);
 

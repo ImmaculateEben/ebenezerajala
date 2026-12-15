@@ -36,7 +36,7 @@ const TEXT_IDS = [
 // The sections each page's scripts draw. Only these and TEXT_IDS are baked; the rest of each file is hand-written.
 const PAGES = [
   { file: "index.html", path: "/", ready: "#home-projects-grid .project-card",
-    ids: ["home-hero-chips", "home-projects-grid", "home-experience-path", "home-skill-cards", "home-tech-stack-grid", "home-testimonials-grid"] },
+    ids: ["home-projects-grid", "home-experience-path", "home-skill-cards", "home-tech-stack-grid", "home-testimonials-grid"] },
   { file: "about.html", path: "/about", ready: "#education-grid > *", ids: ["education-grid", "certifications-grid"] },
   { file: "skills.html", path: "/skills", ready: "#skill-technical-grid > *", ids: ["skill-technical-grid", "skills-tech-stack-grid", "skill-soft-grid"] },
   { file: "experience.html", path: "/experience", ready: "#experience-timeline > *", ids: ["experience-timeline"] },

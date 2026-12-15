@@ -159,11 +159,8 @@ h2,.h2{font-size:clamp(30px,3.7vw,48px);font-weight:800;letter-spacing:-.01em}
 .sc-spark.s1{left:27%;top:21%}
 .sc-spark.s2{right:38%;top:3%;width:3.2%}
 .sc-spark.s3{left:76%;top:52%;width:3%}
-.hl{margin:18px 0 0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.hl li{display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 15px 7px 7px;font-size:14.5px;font-weight:600;color:var(--navy);box-shadow:0 6px 16px rgba(15,43,91,.06)}
 .pi{width:36px;height:36px;border-radius:12px;background:var(--t);color:var(--c);display:inline-grid;place-items:center;flex:none;font-size:15px}
 .pi .ic{width:20px;height:20px}
-.hl .pi{width:30px;height:30px;border-radius:10px;font-size:13.5px}
 
 /* about card under the hero */
 .hero-desc{padding:10px 0 150px}
@@ -274,6 +271,9 @@ h2,.h2{font-size:clamp(30px,3.7vw,48px);font-weight:800;letter-spacing:-.01em}
 .s-skills{background:var(--cream)}
 .sgrid{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;padding:16px 0 44px;margin:-16px 0 -44px}
 .sgrid::-webkit-scrollbar{display:none}
+@media (hover:hover) and (pointer:fine){.sgrid.is-draggable{cursor:grab}}
+.sgrid.is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
+.sgrid.is-dragging .scard{transform:none}
 .sgrid.is-moving{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 .strack{display:flex;width:max-content}
 .sgroup{display:flex;gap:24px;padding-right:24px}
