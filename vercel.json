@@ -104,6 +104,18 @@
         {
           "type": "query",
           "key": "id",
+          "value": "^iit-cbt$"
+        }
+      ],
+      "destination": "/projects/iit-cbt-examination-platform",
+      "permanent": true
+    },
+    {
+      "source": "/project",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
           "value": "^project-1779410424544$"
         }
       ],
@@ -120,6 +132,30 @@
         }
       ],
       "destination": "/projects/iva-logistics",
+      "permanent": true
+    },
+    {
+      "source": "/project",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^myiit-portal$"
+        }
+      ],
+      "destination": "/projects/myiit-student-portal",
+      "permanent": true
+    },
+    {
+      "source": "/project",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^iit-inventory$"
+        }
+      ],
+      "destination": "/projects/iit-inventory-management-system",
       "permanent": true
     },
     {
