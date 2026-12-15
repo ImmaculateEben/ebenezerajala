@@ -32,20 +32,130 @@ function renderHeroChips(technical) {
     .join("");
 }
 
+// Each card shows a few items; the rest are a link away on the skills page, so the cards stay short.
+const SKILL_ITEMS_SHOWN = 4;
+
 function renderSkillCards(technical) {
   const grid = document.getElementById("home-skill-cards");
   if (!grid) return;
-  grid.innerHTML = technical
+  const cards = technical
     .map((cat, i) => {
-      const items = (cat.items || []).map((item) => `<li>${esc(item)}</li>`).join("");
-      return `<article class="scard tone-${tone(i)} reveal delay-${(i % 4) + 1}">
+      const all = cat.items || [];
+      const extra = all.length - SKILL_ITEMS_SHOWN;
+      const items = all.slice(0, SKILL_ITEMS_SHOWN).map((item) => `<li>${esc(item)}</li>`).join("");
+      const more = extra > 0 ? `<li class="more"><a href="/skills">+${extra} more</a></li>` : "";
+      return `<article class="scard tone-${tone(i)}">
         <div class="spot" aria-hidden="true"><i class="${esc(cat.icon || "fa-solid fa-code")}"></i></div>
         <h3>${esc(cat.category)}</h3>
-        <ul class="mini-pills">${items}</ul>
+        <ul class="mini-pills">${items}${more}</ul>
       </article>`;
     })
     .join("");
+  grid.innerHTML = `<div class="strack"><div class="sgroup">${cards}</div></div>`;
   grid.dataset.count = String(technical.length);
+  setupSkillStrip(grid);
+}
+
+// The "What I do" cards drift left to right in an endless loop when they are wider than the page.
+// It moves the strip's own scroll position, so people can still swipe or drag it; it pauses on
+// hover, focus and touch, and picks up again a moment after someone lets go.
+const SKILL_SPEED = 28; // pixels per second
+const SKILL_RESUME_MS = 2500;
+
+function setupSkillStrip(grid) {
+  grid._stopStrip?.();
+  const track = grid.querySelector(".strack");
+  const group = track?.firstElementChild;
+  if (!group) return;
+  track.querySelectorAll(".sgroup[aria-hidden]").forEach((copy) => copy.remove());
+  if (!grid.clientWidth) return; // not laid out yet; the resize pass handles it
+
+  const spacer = parseFloat(getComputedStyle(group).paddingRight) || 0; // the gap before the loop repeats
+  const moving = group.offsetWidth - spacer > grid.clientWidth + 1;
+  grid.classList.toggle("is-static", !moving);
+  grid.classList.toggle("is-moving", moving && !reduceMotion);
+  if (!moving || reduceMotion) {
+    grid.scrollLeft = 0;
+    return;
+  }
+
+  const copy = group.cloneNode(true);
+  copy.setAttribute("aria-hidden", "true");
+  copy.querySelectorAll("a").forEach((a) => a.setAttribute("tabindex", "-1"));
+  track.appendChild(copy);
+  const loop = copy.offsetLeft - group.offsetLeft; // one set of cards plus the gap after it
+
+  // Content moving right means the scroll position counts down; it wraps by one set of cards.
+  let pos = loop;
+  let shown = -1;
+  let last = 0;
+  let frame = 0;
+  let hovering = false;
+  let holdUntil = 0;
+  let inView = true;
+  const wrap = (x) => ((x % loop) + loop) % loop || loop;
+
+  grid.scrollLeft = pos;
+  shown = grid.scrollLeft;
+
+  const step = (time) => {
+    frame = requestAnimationFrame(step);
+    const dt = last ? Math.min(time - last, 64) : 0;
+    last = time;
+    if (hovering || !inView || document.hidden || time < holdUntil) return;
+    if (Math.abs(grid.scrollLeft - shown) > 1) pos = grid.scrollLeft; // someone scrolled it
+    pos = wrap(pos - (SKILL_SPEED * dt) / 1000);
+    grid.scrollLeft = Math.round(pos);
+    shown = grid.scrollLeft;
+  };
+  const hold = () => { holdUntil = performance.now() + SKILL_RESUME_MS; };
+  const onEnter = (e) => { if (e.pointerType === "mouse") hovering = true; };
+  const onLeave = (e) => { if (e.pointerType === "mouse") hovering = false; };
+  const onScroll = () => { if (Math.abs(grid.scrollLeft - shown) > 1) hold(); };
+  const onFocus = () => { hovering = true; };
+  const onBlur = () => { hovering = false; };
+  const seen = new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; });
+
+  grid.addEventListener("pointerenter", onEnter);
+  grid.addEventListener("pointerleave", onLeave);
+  grid.addEventListener("pointerdown", hold);
+  grid.addEventListener("touchstart", hold, { passive: true });
+  grid.addEventListener("wheel", hold, { passive: true });
+  grid.addEventListener("scroll", onScroll, { passive: true });
+  grid.addEventListener("focusin", onFocus);
+  grid.addEventListener("focusout", onBlur);
+  seen.observe(grid);
+  frame = requestAnimationFrame(step);
+
+  grid._stopStrip = () => {
+    cancelAnimationFrame(frame);
+    seen.disconnect();
+    grid.removeEventListener("pointerenter", onEnter);
+    grid.removeEventListener("pointerleave", onLeave);
+    grid.removeEventListener("pointerdown", hold);
+    grid.removeEventListener("touchstart", hold);
+    grid.removeEventListener("wheel", hold);
+    grid.removeEventListener("scroll", onScroll);
+    grid.removeEventListener("focusin", onFocus);
+    grid.removeEventListener("focusout", onBlur);
+    delete grid._stopStrip;
+  };
+}
+
+function initSkillStrip() {
+  const grid = document.getElementById("home-skill-cards");
+  if (!grid) return;
+  let timer = 0;
+  let width = window.innerWidth;
+  window.addEventListener("resize", () => {
+    // Phones fire resize when the address bar slides; only a width change needs a new layout.
+    if (window.innerWidth === width) return;
+    width = window.innerWidth;
+    clearTimeout(timer);
+    timer = setTimeout(() => setupSkillStrip(grid), 200);
+  });
+  // Card widths settle once the web fonts arrive.
+  document.fonts?.ready.then(() => setupSkillStrip(grid));
 }
 
 function renderExperiencePath(experience) {
@@ -302,4 +412,5 @@ document.addEventListener("DOMContentLoaded", () => {
   initMenuState();
   initCountUps();
   initTagMarquees();
+  initSkillStrip();
 });
