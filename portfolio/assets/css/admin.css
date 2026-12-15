@@ -479,7 +479,7 @@ button{font:inherit}
    adding or editing swaps the list for the form until it is saved or cancelled. */
 .editor-page{display:none}
 .admin-section[data-editing]>:not(.panel-header):not(.editor-page){display:none}
-.admin-section[data-editing]>.editor-page{display:block}
+.admin-section[data-editing]>.editor-page.is-open{display:block}
 .editor-card{max-width:920px}
 .editor-back{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:8px 14px 8px 10px;border:0;border-radius:999px;background:transparent;color:var(--blue-t);font:600 14.5px var(--head);cursor:pointer;transition:background .15s}
 .editor-back:hover,.editor-back:focus-visible{background:#E6EEFF}
