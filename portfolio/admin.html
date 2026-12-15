@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Outfit:wght@500;600;700;800&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css">
-  <link rel="stylesheet" href="assets/css/admin.css?v=20261215h">
+  <link rel="stylesheet" href="assets/css/admin.css?v=20261215j">
   <script src="assets/js/admin-boot.js?v=20261215"></script>
 </head>
 <body class="admin-body">
@@ -119,7 +119,7 @@
             <h1>Welcome back</h1>
             <p>Add new work, answer messages and keep every page of your portfolio up to date.</p>
             <div class="admin-actions-row">
-              <button class="btn btn-orange btn-sm" data-jump="projects"><i class="fa-solid fa-plus"></i> New Project</button>
+              <button class="btn btn-orange btn-sm proj-add" data-jump="projects"><i class="fa-solid fa-plus"></i> New Project</button>
               <button class="btn btn-ghost btn-sm" data-jump="messages"><i class="fa-solid fa-inbox"></i> Inbox</button>
               <button class="btn btn-ghost btn-sm" data-jump="hero"><i class="fa-solid fa-pen"></i> Edit Hero</button>
               <button class="btn btn-ghost btn-sm" data-jump="profile"><i class="fa-solid fa-user-pen"></i> Profile</button>
@@ -233,8 +233,7 @@
       <!-- ===== PROJECTS ===== -->
       <section class="admin-section" data-panel="projects" hidden>
         <div class="panel-header"><h1><i class="fa-solid fa-diagram-project"></i> Projects</h1><p>Manage every portfolio project.</p></div>
-        <div class="panel-split proj-split">
-          <div class="admin-card">
+        <div class="admin-card">
             <div class="table-tools">
               <label class="table-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" id="proj-search" placeholder="Search projects" aria-label="Search projects" data-filter-table="proj-tbody"></label>
               <select id="proj-filter" aria-label="Filter projects" data-filter-table="proj-tbody">
@@ -243,12 +242,15 @@
                 <option value="draft">Drafts</option>
                 <option value="featured">Featured</option>
               </select>
+              <button type="button" id="proj-add" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> New Project</button>
             </div>
             <div class="table-wrap"><table class="admin-table"><thead><tr><th>Project</th><th>Category</th><th>Visibility</th><th>Actions</th></tr></thead><tbody id="proj-tbody"></tbody></table></div>
             <div id="proj-table-status" class="admin-status is-success" hidden></div>
-          </div>
-          <div class="admin-card">
-            <h3 id="proj-form-title">New Project</h3>
+        </div>
+        <div class="editor-page" data-editor-page="proj">
+          <button type="button" class="editor-back proj-reset" data-editor-back="proj"><i class="fa-solid fa-arrow-left"></i> Back to Projects</button>
+          <div class="admin-card editor-card">
+            <h3 id="proj-form-title" data-new-title="New Project" data-edit-title="Edit Project">New Project</h3>
             <form id="proj-form" class="admin-form-grid">
               <input type="hidden" id="proj-id">
               <div class="form-group"><label for="proj-title">Title</label><input type="text" id="proj-title" required></div>
@@ -278,7 +280,7 @@
               </div>
               <div class="admin-actions-row form-actions">
                 <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Project</button>
-                <button type="button" id="proj-reset" class="btn btn-outline">New</button>
+                <button type="button" id="proj-reset" class="btn btn-outline">Cancel</button>
               </div>
             </form>
             <div id="proj-status" class="admin-status is-success" hidden></div>
@@ -388,13 +390,15 @@
       <!-- ===== EXPERIENCE ===== -->
       <section class="admin-section" data-panel="experience" hidden>
         <div class="panel-header"><h1><i class="fa-solid fa-briefcase"></i> Experience</h1><p>Roles, companies, dates and highlights for the timeline.</p></div>
-        <div class="panel-split">
-          <div class="admin-card">
+        <div class="admin-card">
+            <div class="table-tools table-tools-end"><button type="button" id="exp-add" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> New Experience</button></div>
             <div class="table-wrap"><table class="admin-table"><thead><tr><th>Role</th><th>Company</th><th>Period</th><th>Actions</th></tr></thead><tbody id="exp-tbody"></tbody></table></div>
-            <button type="button" id="exp-add" class="btn btn-outline btn-sm table-add"><i class="fa-solid fa-plus"></i> Add</button>
-          </div>
-          <div class="admin-card">
-            <h3 id="exp-form-title">New Entry</h3>
+            <div id="exp-table-status" class="admin-status is-success" hidden></div>
+        </div>
+        <div class="editor-page" data-editor-page="exp">
+          <button type="button" class="editor-back exp-reset" data-editor-back="exp"><i class="fa-solid fa-arrow-left"></i> Back to Experience</button>
+          <div class="admin-card editor-card">
+            <h3 id="exp-form-title" data-new-title="New Experience" data-edit-title="Edit Experience">New Experience</h3>
             <form id="exp-form" class="admin-form-grid">
               <input type="hidden" id="exp-idx" value="-1">
               <div class="form-row-2">
@@ -473,7 +477,7 @@
               <div class="form-group"><label for="exp-bullets">Bullets <small>(one per line)</small></label><textarea id="exp-bullets" rows="4" class="mono-ta"></textarea></div>
               <div class="admin-actions-row form-actions">
                 <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save</button>
-                <button type="button" id="exp-reset" class="btn btn-outline">New</button>
+                <button type="button" id="exp-reset" class="btn btn-outline">Cancel</button>
               </div>
             </form>
             <div id="exp-status" class="admin-status is-success" hidden></div>
@@ -484,13 +488,15 @@
       <!-- ===== EDUCATION ===== -->
       <section class="admin-section" data-panel="education" hidden>
         <div class="panel-header"><h1><i class="fa-solid fa-graduation-cap"></i> Education</h1><p>Degrees, certificates and schools shown on the About page.</p></div>
-        <div class="panel-split">
-          <div class="admin-card">
+        <div class="admin-card">
+            <div class="table-tools table-tools-end"><button type="button" id="edu-add" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> New Education</button></div>
             <div class="table-wrap"><table class="admin-table"><thead><tr><th>Degree</th><th>School</th><th>Period</th><th>Icon</th><th>Actions</th></tr></thead><tbody id="edu-tbody"></tbody></table></div>
-            <button type="button" id="edu-add" class="btn btn-outline btn-sm table-add"><i class="fa-solid fa-plus"></i> Add</button>
-          </div>
-          <div class="admin-card">
-            <h3 id="edu-form-title">New Entry</h3>
+            <div id="edu-table-status" class="admin-status is-success" hidden></div>
+        </div>
+        <div class="editor-page" data-editor-page="edu">
+          <button type="button" class="editor-back edu-reset" data-editor-back="edu"><i class="fa-solid fa-arrow-left"></i> Back to Education</button>
+          <div class="admin-card editor-card">
+            <h3 id="edu-form-title" data-new-title="New Education" data-edit-title="Edit Education">New Education</h3>
             <form id="edu-form" class="admin-form-grid">
               <input type="hidden" id="edu-idx" value="-1">
               <div class="form-group"><label for="edu-degree">Degree / Certificate</label><input type="text" id="edu-degree" required></div>
@@ -508,7 +514,7 @@
               </div>
               <div class="admin-actions-row form-actions">
                 <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save</button>
-                <button type="button" id="edu-reset" class="btn btn-outline">New</button>
+                <button type="button" id="edu-reset" class="btn btn-outline">Cancel</button>
               </div>
             </form>
             <div id="edu-status" class="admin-status is-success" hidden></div>
@@ -519,13 +525,15 @@
       <!-- ===== CERTIFICATIONS ===== -->
       <section class="admin-section" data-panel="certifications" hidden>
         <div class="panel-header"><h1><i class="fa-solid fa-certificate"></i> Certifications</h1><p>Professional certifications and credentials shown on the About page.</p></div>
-        <div class="panel-split">
-          <div class="admin-card">
+        <div class="admin-card">
+            <div class="table-tools table-tools-end"><button type="button" id="cert-add" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> New Certification</button></div>
             <div class="table-wrap"><table class="admin-table"><thead><tr><th>Title</th><th>Issuer</th><th>Date</th><th>Icon</th><th>Actions</th></tr></thead><tbody id="cert-tbody"></tbody></table></div>
-            <button type="button" id="cert-add" class="btn btn-outline btn-sm table-add"><i class="fa-solid fa-plus"></i> Add</button>
-          </div>
-          <div class="admin-card">
-            <h3 id="cert-form-title">New Certification</h3>
+            <div id="cert-table-status" class="admin-status is-success" hidden></div>
+        </div>
+        <div class="editor-page" data-editor-page="cert">
+          <button type="button" class="editor-back cert-reset" data-editor-back="cert"><i class="fa-solid fa-arrow-left"></i> Back to Certifications</button>
+          <div class="admin-card editor-card">
+            <h3 id="cert-form-title" data-new-title="New Certification" data-edit-title="Edit Certification">New Certification</h3>
             <form id="cert-form" class="admin-form-grid">
               <input type="hidden" id="cert-idx" value="-1">
               <div class="form-group"><label for="cert-title">Certification Title</label><input type="text" id="cert-title" required></div>
@@ -544,7 +552,7 @@
               <div class="form-group"><label for="cert-url">Credential URL <small>(optional)</small></label><input type="url" id="cert-url" placeholder="https://..."></div>
               <div class="admin-actions-row form-actions">
                 <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save</button>
-                <button type="button" id="cert-reset" class="btn btn-outline">New</button>
+                <button type="button" id="cert-reset" class="btn btn-outline">Cancel</button>
               </div>
             </form>
             <div id="cert-status" class="admin-status is-success" hidden></div>
@@ -555,10 +563,15 @@
       <!-- ===== TESTIMONIALS ===== -->
       <section class="admin-section" data-panel="testimonials" hidden>
         <div class="panel-header"><h1><i class="fa-solid fa-quote-left"></i> Testimonials</h1><p>Client feedback shown on the homepage.</p></div>
-        <div class="panel-split">
-          <div class="admin-card"><div class="table-wrap"><table class="admin-table"><thead><tr><th>Client</th><th>Role</th><th>Published</th><th>Actions</th></tr></thead><tbody id="test-tbody"></tbody></table></div></div>
-          <div class="admin-card">
-            <h3>Testimonial Editor</h3>
+        <div class="admin-card">
+            <div class="table-tools table-tools-end"><button type="button" id="test-add" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> New Testimonial</button></div>
+            <div class="table-wrap"><table class="admin-table"><thead><tr><th>Client</th><th>Role</th><th>Published</th><th>Actions</th></tr></thead><tbody id="test-tbody"></tbody></table></div>
+            <div id="test-table-status" class="admin-status is-success" hidden></div>
+        </div>
+        <div class="editor-page" data-editor-page="test">
+          <button type="button" class="editor-back test-reset" data-editor-back="test"><i class="fa-solid fa-arrow-left"></i> Back to Testimonials</button>
+          <div class="admin-card editor-card">
+            <h3 id="test-form-title" data-new-title="New Testimonial" data-edit-title="Edit Testimonial">New Testimonial</h3>
             <form id="test-form" class="admin-form-grid">
               <input type="hidden" id="test-id">
               <div class="form-row-2">
@@ -571,7 +584,7 @@
               <label class="check-label"><input type="checkbox" id="test-published" checked> Publish</label>
               <div class="admin-actions-row form-actions">
                 <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save</button>
-                <button type="button" id="test-reset" class="btn btn-outline">New</button>
+                <button type="button" id="test-reset" class="btn btn-outline">Cancel</button>
               </div>
             </form>
             <div id="test-status" class="admin-status is-success" hidden></div>
@@ -986,7 +999,7 @@
   </div>
 
   <script src="assets/js/runtime-config.js?v=20260407"></script>
-  <script type="module" src="assets/js/admin.js?v=20261215i"></script>
+  <script type="module" src="assets/js/admin.js?v=20261215j"></script>
   <script src="assets/js/admin-ui.js?v=20261215" defer></script>
 </body>
 </html>

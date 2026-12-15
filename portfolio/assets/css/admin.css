@@ -475,8 +475,15 @@ button{font:inherit}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
 
-/* Projects: below 1400px the form sits under the table, so the table never needs sideways scrolling. */
-@media (max-width:1400px){.panel-split.proj-split{grid-template-columns:minmax(0,1fr)}}
+/* Editor pages: Projects, Experience, Education, Certifications and Testimonials list at full width;
+   adding or editing swaps the list for the form until it is saved or cancelled. */
+.editor-page{display:none}
+.admin-section[data-editing]>:not(.panel-header):not(.editor-page){display:none}
+.admin-section[data-editing]>.editor-page{display:block}
+.editor-card{max-width:920px}
+.editor-back{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:8px 14px 8px 10px;border:0;border-radius:999px;background:transparent;color:var(--blue-t);font:600 14.5px var(--head);cursor:pointer;transition:background .15s}
+.editor-back:hover,.editor-back:focus-visible{background:#E6EEFF}
+.table-tools-end{justify-content:flex-end}
 
 /* Messages: name and email share one cell, badges wrap, and the reader drops under the list
    until there is room for both, so the table never needs sideways scrolling. */
