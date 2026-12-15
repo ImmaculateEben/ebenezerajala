@@ -256,7 +256,8 @@ function initSkillStrip() {
 function renderExperiencePath(experience) {
   const path = document.getElementById("home-experience-path");
   if (!path) return;
-  const items = experience.slice(0, 4);
+  // The home page shows the three most recent roles; the Experience page lists them all.
+  const items = experience.slice(0, 3);
   const currentIndex = Math.max(0, items.findIndex((x) => /current|present/i.test(`${x.badge} ${x.date}`)));
   path.innerHTML = items
     .map((x, i) => {

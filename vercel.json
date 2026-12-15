@@ -104,10 +104,10 @@
         {
           "type": "query",
           "key": "id",
-          "value": "^iit-cbt$"
+          "value": "^project-1779410424544$"
         }
       ],
-      "destination": "/projects/iit-cbt-examination-platform",
+      "destination": "/projects/institute-for-industrial-technology",
       "permanent": true
     },
     {
@@ -116,10 +116,10 @@
         {
           "type": "query",
           "key": "id",
-          "value": "^project-1779410424544$"
+          "value": "^iit-cbt$"
         }
       ],
-      "destination": "/projects/institute-for-industrial-technology",
+      "destination": "/projects/iit-cbt-examination-platform",
       "permanent": true
     },
     {
@@ -152,10 +152,10 @@
         {
           "type": "query",
           "key": "id",
-          "value": "^iit-inventory$"
+          "value": "^tarabavote-monitor$"
         }
       ],
-      "destination": "/projects/iit-inventory-management-system",
+      "destination": "/projects/tarabavote-monitor",
       "permanent": true
     },
     {
@@ -164,10 +164,10 @@
         {
           "type": "query",
           "key": "id",
-          "value": "^tarabavote-monitor$"
+          "value": "^iit-inventory$"
         }
       ],
-      "destination": "/projects/tarabavote-monitor",
+      "destination": "/projects/iit-inventory-management-system",
       "permanent": true
     },
     {

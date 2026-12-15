@@ -474,3 +474,6 @@ button{font:inherit}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
+
+/* Projects: below 1400px the form sits under the table, so the table never needs sideways scrolling. */
+@media (max-width:1400px){.panel-split.proj-split{grid-template-columns:minmax(0,1fr)}}
