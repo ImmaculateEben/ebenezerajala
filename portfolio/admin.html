@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Outfit:wght@500;600;700;800&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css">
-  <link rel="stylesheet" href="assets/css/admin.css?v=20261215e">
+  <link rel="stylesheet" href="assets/css/admin.css?v=20261215h">
   <script src="assets/js/admin-boot.js?v=20261215"></script>
 </head>
 <body class="admin-body">
@@ -157,12 +157,12 @@
       <!-- ===== MESSAGES ===== -->
       <section class="admin-section" data-panel="messages" hidden>
         <div class="panel-header"><h1><i class="fa-solid fa-envelope"></i> Messages</h1><p>Review, mark read, or archive contact submissions.</p></div>
-        <div class="panel-split wide-list">
+        <div class="panel-split wide-list msg-split">
           <div class="admin-card">
             <div class="table-tools">
               <label class="table-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" id="msg-search" placeholder="Search name, email or subject" aria-label="Search messages" data-filter-table="msg-tbody"></label>
             </div>
-            <div class="table-wrap"><table class="admin-table"><thead><tr><th>Name</th><th>Email</th><th>Subject</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="msg-tbody"></tbody></table></div>
+            <div class="table-wrap"><table class="admin-table"><thead><tr><th>From</th><th>Subject</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="msg-tbody"></tbody></table></div>
           </div>
           <div class="admin-card msg-detail" id="msg-detail"><p class="empty-hint">Select a message to read it here.</p></div>
         </div>
@@ -986,7 +986,7 @@
   </div>
 
   <script src="assets/js/runtime-config.js?v=20260407"></script>
-  <script type="module" src="assets/js/admin.js?v=20261215g"></script>
+  <script type="module" src="assets/js/admin.js?v=20261215h"></script>
   <script src="assets/js/admin-ui.js?v=20261215" defer></script>
 </body>
 </html>
