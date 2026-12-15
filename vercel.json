@@ -4,7 +4,7 @@
   "rewrites": [
     {
       "source": "/projects/:slug",
-      "destination": "/project-pages/:slug.html"
+      "destination": "/project-pages/:slug"
     },
     {
       "source": "/(.*)",
