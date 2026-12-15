@@ -1,5 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { Resend } from "npm:resend";
+import { buildContactEmail, senderAddress, senderName } from "./email.ts";
 
 const baseCorsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -299,20 +300,25 @@ Deno.serve(async (request) => {
     } else {
       try {
         const resend = new Resend(resendApiKey);
+        const mail = buildContactEmail({
+          name,
+          email,
+          subject,
+          message,
+          receivedAt: nowIso,
+          siteUrl: String(sitePayload?.settings?.siteUrl || "")
+        });
+        // The admin Settings "Sender Name" wins over the name in RESEND_FROM_EMAIL.
+        const displayName = senderName(String(sitePayload?.settings?.notificationSenderName || ""));
+        const from = displayName ? `${displayName} <${senderAddress(resendFromEmail)}>` : resendFromEmail;
         // The Resend SDK reports a rejected email in the result instead of throwing, so check it.
         const { error: sendError } = await resend.emails.send({
-          from: resendFromEmail,
+          from,
           to: [deliveredTo],
           replyTo: email,
-          subject: `New Portfolio Contact: ${subject || "General Enquiry"}`,
-          text: [
-            `Name: ${name}`,
-            `Email: ${email}`,
-            `Subject: ${subject || "General Enquiry"}`,
-            `Received: ${nowIso}`,
-            "",
-            message
-          ].join("\n")
+          subject: mail.subject,
+          html: mail.html,
+          text: mail.text
         });
         if (sendError) {
           throw new Error(sendError.message || sendError.name || "Resend rejected the email.");
