@@ -292,11 +292,15 @@ Deno.serve(async (request) => {
     }
 
     let emailSent = false;
+    let emailError = "";
 
-    if (resendApiKey && resendFromEmail) {
+    if (!resendApiKey || !resendFromEmail) {
+      emailError = "Email sending is not set up on the server: RESEND_API_KEY or RESEND_FROM_EMAIL is missing.";
+    } else {
       try {
         const resend = new Resend(resendApiKey);
-        await resend.emails.send({
+        // The Resend SDK reports a rejected email in the result instead of throwing, so check it.
+        const { error: sendError } = await resend.emails.send({
           from: resendFromEmail,
           to: [deliveredTo],
           replyTo: email,
@@ -310,15 +314,27 @@ Deno.serve(async (request) => {
             message
           ].join("\n")
         });
+        if (sendError) {
+          throw new Error(sendError.message || sendError.name || "Resend rejected the email.");
+        }
         emailSent = true;
       } catch (error) {
-        console.error(
-          JSON.stringify({
-            event: "contact_resend_failed",
-            message: error instanceof Error ? error.message : "Unknown email delivery error"
-          })
-        );
+        emailError = error instanceof Error ? error.message : "Unknown email delivery error";
       }
+    }
+
+    if (emailError) {
+      console.error(JSON.stringify({ event: "contact_resend_failed", message: emailError }));
+    }
+
+    // Keep the outcome on the stored message so the admin inbox can show when an email did not go out.
+    const { error: statusError } = await supabase
+      .from("messages")
+      .update({ payload: { ...messagePayload, emailSent, emailError } })
+      .eq("id", messageId);
+
+    if (statusError) {
+      console.error(JSON.stringify({ event: "contact_email_status_not_saved", message: statusError.message }));
     }
 
     return jsonResponse(

@@ -227,6 +227,11 @@ button{font:inherit}
 .badge-unread{background:#FFE8D8;color:var(--orange-t)}
 .badge-read{background:#EEF0F4;color:var(--muted)}
 .badge-archived{background:#F4F5F7;color:#8A92A3}
+.badge-mail-failed{background:var(--red-bg);color:var(--red);margin-left:6px;gap:5px}
+.msg-mail-failed{display:flex;gap:10px;align-items:flex-start;background:var(--red-bg);border:1px solid var(--red-line);color:var(--red);border-radius:12px;padding:10px 14px;margin:.6rem 0 0;font-size:14px;line-height:1.45}
+.msg-mail-failed i{margin-top:3px}
+.msg-mail-failed span{color:var(--ink,#1B2430);min-width:0;overflow-wrap:anywhere}
+.msg-mail-failed strong{color:var(--red)}
 .row-actions{white-space:nowrap;text-align:right}
 .row-actions button{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:0;border-radius:11px;background:transparent;color:var(--muted);font-size:14px;cursor:pointer;vertical-align:middle;transition:background .15s,color .15s}
 .row-actions button:hover{background:var(--ice);color:var(--blue-t)}
@@ -386,7 +391,7 @@ button{font:inherit}
 /* ---------- Responsive ---------- */
 @media (max-width:1180px){
   .admin-main{padding:30px 26px 56px}
-  .panel-split,.settings-pair{grid-template-columns:minmax(0,1fr)}
+  .panel-split,.panel-split.wide-list,.settings-pair{grid-template-columns:minmax(0,1fr)}
   .admin-welcome{grid-template-columns:minmax(0,1fr) 230px}
 }
 @media (max-width:960px){
