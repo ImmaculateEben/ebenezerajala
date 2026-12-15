@@ -9,7 +9,8 @@
     "minify:css": "npx clean-css-cli -o portfolio/assets/css/style.css portfolio/assets/css/style.css && npx clean-css-cli -o portfolio/assets/css/admin.css portfolio/assets/css/admin.css",
     "minify:js": "npx terser portfolio/assets/js/main.js -o portfolio/assets/js/main.js -c -m && npx terser portfolio/assets/js/content-service.js -o portfolio/assets/js/content-service.js -c -m && npx terser portfolio/assets/js/contact.js -o portfolio/assets/js/contact.js -c -m && npx terser portfolio/assets/js/security.js -o portfolio/assets/js/security.js -c -m && npx terser portfolio/assets/js/seo.js -o portfolio/assets/js/seo.js -c -m && npx terser portfolio/assets/js/default-data.js -o portfolio/assets/js/default-data.js -c -m && npx terser portfolio/assets/js/supabase-config.js -o portfolio/assets/js/supabase-config.js -c -m && npx terser portfolio/assets/js/theme.js -o portfolio/assets/js/theme.js -c -m && npx terser portfolio/assets/js/admin.js -o portfolio/assets/js/admin.js -c -m",
     "build": "npm run minify:css && npm run minify:js",
-    "sitemap": "node tools/build-sitemap.mjs"
+    "sitemap": "node tools/build-sitemap.mjs",
+    "prerender": "node tools/prerender.mjs"
   },
   "repository": {
     "type": "git",

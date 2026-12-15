@@ -3,6 +3,10 @@
   "cleanUrls": true,
   "rewrites": [
     {
+      "source": "/projects/:slug",
+      "destination": "/project-pages/:slug.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/$1"
     }
@@ -91,6 +95,80 @@
           "value": "public, max-age=0, s-maxage=21600, stale-while-revalidate=3600"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/project",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^project-1779410424544$"
+        }
+      ],
+      "destination": "/projects/institute-for-industrial-technology",
+      "permanent": true
+    },
+    {
+      "source": "/project",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^project-1779416748608$"
+        }
+      ],
+      "destination": "/projects/iva-logistics",
+      "permanent": true
+    },
+    {
+      "source": "/project",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^tarabavote-monitor$"
+        }
+      ],
+      "destination": "/projects/tarabavote-monitor",
+      "permanent": true
+    },
+    {
+      "source": "/project",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^prolific-safety$"
+        }
+      ],
+      "destination": "/projects/forney-roofers",
+      "permanent": true
+    },
+    {
+      "source": "/project",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^project-1773973695638$"
+        }
+      ],
+      "destination": "/projects/oro-vault",
+      "permanent": true
+    },
+    {
+      "source": "/project",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "^project-1775519656303$"
+        }
+      ],
+      "destination": "/projects/qr-code-pro",
+      "permanent": true
     }
   ]
 }

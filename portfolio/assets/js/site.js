@@ -253,7 +253,12 @@ function describeProjects(content, projects) {
   if (!onList && !onDetail) return;
   const site = String(content?.settings?.siteUrl || "https://immaculatedesigns.com.ng").replace(/\/+$/, "");
   const published = (projects || []).filter((p) => p && p.title && p.published !== false);
-  const pageOf = (p) => `${site}/project?id=${encodeURIComponent(p.id)}`;
+  const paths = window.EA_CONTENT_SNAPSHOT?.paths || {};
+  const pageOf = (p) => (paths[p.id] ? `${site}/projects/${paths[p.id]}` : `${site}/project?id=${encodeURIComponent(p.id)}`);
+  // The pre-rendered pages already carry this data in their own markup.
+  const baked = [...document.head.querySelectorAll('script[type="application/ld+json"]:not([data-ld])')]
+    .some((node) => node.textContent.includes(onList ? '"ItemList"' : '"CreativeWork"'));
+  if (baked) return;
 
   if (onList) {
     setStructuredData("projects", published.length ? {
@@ -267,7 +272,7 @@ function describeProjects(content, projects) {
     return;
   }
 
-  const id = new URLSearchParams(window.location.search).get("id");
+  const id = onDetail.dataset.projectId || new URLSearchParams(window.location.search).get("id");
   const project = published.find((p) => p.id === id);
   if (!project) {
     setStructuredData("project", null);
