@@ -14,14 +14,14 @@ Options -Indexes
   # BEGIN project redirects (written by tools/prerender.mjs)
   RewriteCond %{QUERY_STRING} (?:^|&)id=project-1779410424544(?:&|$)
   RewriteRule ^project(?:\.html)?$ /projects/institute-for-industrial-technology [R=301,L,QSD]
-  RewriteCond %{QUERY_STRING} (?:^|&)id=iit-cbt(?:&|$)
-  RewriteRule ^project(?:\.html)?$ /projects/iit-cbt-examination-platform [R=301,L,QSD]
-  RewriteCond %{QUERY_STRING} (?:^|&)id=project-1779416748608(?:&|$)
-  RewriteRule ^project(?:\.html)?$ /projects/iva-logistics [R=301,L,QSD]
   RewriteCond %{QUERY_STRING} (?:^|&)id=myiit-portal(?:&|$)
   RewriteRule ^project(?:\.html)?$ /projects/myiit-student-portal [R=301,L,QSD]
   RewriteCond %{QUERY_STRING} (?:^|&)id=tarabavote-monitor(?:&|$)
   RewriteRule ^project(?:\.html)?$ /projects/tarabavote-monitor [R=301,L,QSD]
+  RewriteCond %{QUERY_STRING} (?:^|&)id=iit-cbt(?:&|$)
+  RewriteRule ^project(?:\.html)?$ /projects/iit-cbt-examination-platform [R=301,L,QSD]
+  RewriteCond %{QUERY_STRING} (?:^|&)id=project-1779416748608(?:&|$)
+  RewriteRule ^project(?:\.html)?$ /projects/iva-logistics [R=301,L,QSD]
   RewriteCond %{QUERY_STRING} (?:^|&)id=iit-inventory(?:&|$)
   RewriteRule ^project(?:\.html)?$ /projects/iit-inventory-management-system [R=301,L,QSD]
   RewriteCond %{QUERY_STRING} (?:^|&)id=prolific-safety(?:&|$)
