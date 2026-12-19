@@ -269,15 +269,23 @@ h2,.h2{font-size:clamp(30px,3.7vw,48px);font-weight:800;letter-spacing:-.01em}
 
 /* skills */
 .s-skills{background:var(--cream)}
-.sgrid{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;padding:16px 0 44px;margin:-16px 0 -44px}
+/* The side padding gives the card shadows room, and only that padding fades out, so shadows end
+   softly while every card at rest stays crisp. It is less than the gap between cards, so no
+   neighbouring card ever peeks in. */
+.sgrid{--strip-pad:min(22px,4.5vw);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;padding:16px var(--strip-pad) 52px;margin:-16px calc(-1 * var(--strip-pad)) -52px;container-type:inline-size;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--strip-pad),#000 calc(100% - var(--strip-pad)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--strip-pad),#000 calc(100% - var(--strip-pad)),transparent)}
 .sgrid::-webkit-scrollbar{display:none}
 @media (hover:hover) and (pointer:fine){.sgrid.is-draggable{cursor:grab}}
 .sgrid.is-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
 .sgrid.is-dragging .scard{transform:none}
-.sgrid.is-moving{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 .strack{display:flex;width:max-content}
 .sgroup{display:flex;gap:24px;padding-right:24px}
 .sgroup .scard{flex:0 0 300px}
+/* Cards are sized so a whole number of them fills the strip: no card is cut off at either edge.
+   Widths round down to whole pixels so each step lands exactly on a card. */
+@container (min-width:0px){.sgroup .scard{flex-basis:100cqw}}
+@container (min-width:564px){.sgroup .scard{flex-basis:calc((100cqw - 24px) / 2);flex-basis:round(down,(100cqw - 24px) / 2,1px)}}
+@container (min-width:858px){.sgroup .scard{flex-basis:calc((100cqw - 48px) / 3);flex-basis:round(down,(100cqw - 48px) / 3,1px)}}
+@container (min-width:1152px){.sgroup .scard{flex-basis:calc((100cqw - 72px) / 4);flex-basis:round(down,(100cqw - 72px) / 4,1px)}}
 .sgrid.is-static .strack{margin-inline:auto}
 .sgrid.is-static .sgroup{padding-right:0}
 .scard{background:#fff;border-radius:var(--r);padding:30px 26px 30px;box-shadow:var(--shadow);border:1px solid var(--line);transition:transform .25s,box-shadow .25s}
@@ -458,7 +466,6 @@ footer{background:var(--navy);color:#C3D0E8;position:relative;padding:80px 0 0}
   .desc-card .big .ic{width:30px;height:30px}
   .tile{padding:22px 20px 24px}
   .tchip{width:44px;height:44px;border-radius:15px;margin-bottom:12px}
-  .sgroup .scard{flex-basis:min(280px,78vw)}
   .sec-head-row .btn{width:100%}
   .pstep:nth-child(even) .pbody{margin-left:0}
   .pnum{width:44px;height:44px;font-size:19px}

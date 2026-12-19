@@ -44,10 +44,13 @@ function renderSkillCards(technical) {
   setupSkillStrip(grid);
 }
 
-// The "What I do" cards drift right to left in an endless loop when they are wider than the page.
-// It moves the strip's own scroll position, so people can still swipe or drag it; it pauses on
-// hover, focus and touch, and picks up again a moment after someone lets go.
-const SKILL_SPEED = 28; // pixels per second
+// The "What I do" cards: when there are more than fit, the strip moves on one card at a time in an
+// endless loop. It moves the strip's own scroll position, so people can still swipe or drag it, and
+// it comes to rest on a whole card when they let go. It pauses on hover, focus and touch, and picks
+// up again a moment after someone lets go.
+const SKILL_REST_MS = 3500; // how long the cards rest before moving on
+const SKILL_SLIDE_MS = 700; // how long moving on by one card takes
+const SKILL_SETTLE_MS = 380; // how long coming to rest on a card takes after a swipe
 const SKILL_RESUME_MS = 2500;
 const DRAG_THRESHOLD = 5; // pixels a mouse must move before a press counts as a drag
 
@@ -150,15 +153,15 @@ function enableDragScroll(grid, wrap) {
 function setupSkillStrip(grid) {
   grid._stopStrip?.();
   const track = grid.querySelector(".strack");
-  const group = track?.firstElementChild;
-  if (!group) return;
+  if (!track) return;
   track.querySelectorAll(".sgroup[aria-hidden]").forEach((copy) => copy.remove());
+  const group = track.firstElementChild;
+  if (!group) return;
   if (!grid.clientWidth) return; // not laid out yet; the resize pass handles it
 
   const spacer = parseFloat(getComputedStyle(group).paddingRight) || 0; // the gap before the loop repeats
   const moving = group.offsetWidth - spacer > grid.clientWidth + 1;
   grid.classList.toggle("is-static", !moving);
-  grid.classList.toggle("is-moving", moving && !reduceMotion);
   if (!moving || reduceMotion) {
     grid.scrollLeft = 0;
     if (moving) {
@@ -172,63 +175,133 @@ function setupSkillStrip(grid) {
     return;
   }
 
-  const copy = group.cloneNode(true);
-  copy.setAttribute("aria-hidden", "true");
-  copy.querySelectorAll("a").forEach((a) => a.setAttribute("tabindex", "-1"));
-  track.appendChild(copy);
-  const loop = copy.offsetLeft - group.offsetLeft; // one set of cards plus the gap after it
+  // A copy of the cards on each side, so the loop never runs out in either direction. The real cards
+  // sit in the middle and the strip rests within them; the copies are hidden from screen readers.
+  const makeCopy = () => {
+    const copy = group.cloneNode(true);
+    copy.setAttribute("aria-hidden", "true");
+    copy.querySelectorAll("a").forEach((a) => a.setAttribute("tabindex", "-1"));
+    return copy;
+  };
+  track.insertBefore(makeCopy(), group);
+  track.appendChild(makeCopy());
+  const left = (el) => el.getBoundingClientRect().left; // exact, where offsetLeft rounds to whole pixels
+  const loop = left(group) - left(track.firstElementChild); // one set of cards plus the gap after it
+  const cards = group.children;
+  const step = cards.length > 1 ? left(cards[1]) - left(cards[0]) : loop; // one card plus the gap
+  const inMiddle = (x) => loop + ((((x - loop) % loop) + loop) % loop); // the same spot, within the real cards
+  const nearestCard = (x) => loop + Math.round((x - loop) / step) * step;
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
-  // Content moving left means the scroll position counts up; it wraps by one set of cards.
-  let pos = loop;
-  let shown = -1;
-  let last = 0;
+  let pos = 0;
+  let shown = 0;
   let frame = 0;
+  let slide = null; // { from, to, start, ms } while the strip is moving on or settling
+  let settleTimer = 0;
   let hovering = false;
-  let holdUntil = 0;
+  let focused = false;
+  let touching = false;
   let inView = true;
-  const wrap = (x) => ((x % loop) + loop) % loop || loop;
+  let holdUntil = 0;
+  let nextAt = performance.now() + SKILL_REST_MS;
 
-  grid.scrollLeft = pos;
-  shown = grid.scrollLeft;
-
-  const step = (time) => {
-    frame = requestAnimationFrame(step);
-    const dt = last ? Math.min(time - last, 64) : 0;
-    last = time;
-    if (hovering || !inView || document.hidden || time < holdUntil) return;
-    if (Math.abs(grid.scrollLeft - shown) > 1) pos = grid.scrollLeft; // someone scrolled it
-    pos = wrap(pos + (SKILL_SPEED * dt) / 1000);
-    grid.scrollLeft = Math.round(pos);
+  const put = (x) => {
+    pos = x;
+    grid.scrollLeft = Math.round(x);
     shown = grid.scrollLeft;
   };
+  const slideTo = (to, ms) => {
+    // Jump to the same spot within the real cards first; nothing visible changes.
+    const from = inMiddle(pos);
+    to += from - pos;
+    put(from);
+    if (Math.abs(to - from) < 1) { put(inMiddle(to)); return; }
+    slide = { from, to, start: performance.now(), ms };
+  };
+  put(loop);
+
+  const tick = (now) => {
+    frame = requestAnimationFrame(tick);
+    if (Math.abs(grid.scrollLeft - shown) > 1) { // someone scrolled it
+      slide = null;
+      pos = shown = grid.scrollLeft;
+      return;
+    }
+    if (slide) {
+      const t = Math.min((now - slide.start) / slide.ms, 1);
+      put(slide.from + (slide.to - slide.from) * ease(t));
+      if (t === 1) {
+        put(inMiddle(slide.to));
+        slide = null;
+        nextAt = Math.max(nextAt, now + SKILL_REST_MS);
+      }
+      return;
+    }
+    if (hovering || focused || touching || !inView || document.hidden || now < holdUntil || now < nextAt) return;
+    slideTo(nearestCard(pos) + step, SKILL_SLIDE_MS);
+  };
+
+  // After a swipe, drag or trackpad scroll, come to rest on the nearest whole card.
+  const settle = () => {
+    if (touching || grid.classList.contains("is-dragging")) {
+      settleTimer = setTimeout(settle, 120);
+      return;
+    }
+    pos = grid.scrollLeft;
+    slideTo(nearestCard(pos), SKILL_SETTLE_MS);
+  };
   const hold = () => { holdUntil = performance.now() + SKILL_RESUME_MS; };
+  const settleSoon = () => {
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(settle, 140);
+  };
+  const onScroll = () => {
+    if (Math.abs(grid.scrollLeft - shown) <= 1) return; // the strip's own movement
+    slide = null;
+    hold();
+    settleSoon();
+  };
   const onEnter = (e) => { if (e.pointerType === "mouse") hovering = true; };
-  const onLeave = (e) => { if (e.pointerType === "mouse") hovering = false; };
-  const onScroll = () => { if (Math.abs(grid.scrollLeft - shown) > 1) hold(); };
-  const onFocus = () => { hovering = true; };
-  const onBlur = () => { hovering = false; };
-  const seen = new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; });
+  const onLeave = (e) => {
+    if (e.pointerType !== "mouse") return;
+    hovering = false;
+    nextAt = Math.max(nextAt, performance.now() + SKILL_REST_MS / 2);
+  };
+  const onTouchStart = () => { touching = true; hold(); };
+  const onTouchEnd = () => { touching = false; hold(); settleSoon(); };
+  const onFocus = () => { focused = true; };
+  const onBlur = () => { focused = false; };
+  const seen = new IntersectionObserver(([entry]) => {
+    // Coming back into view, the cards rest a moment before moving on.
+    if (entry.isIntersecting && !inView) nextAt = performance.now() + SKILL_REST_MS;
+    inView = entry.isIntersecting;
+  });
 
   grid.addEventListener("pointerenter", onEnter);
   grid.addEventListener("pointerleave", onLeave);
   grid.addEventListener("pointerdown", hold);
-  grid.addEventListener("touchstart", hold, { passive: true });
+  grid.addEventListener("touchstart", onTouchStart, { passive: true });
+  grid.addEventListener("touchend", onTouchEnd, { passive: true });
+  grid.addEventListener("touchcancel", onTouchEnd, { passive: true });
   grid.addEventListener("wheel", hold, { passive: true });
   grid.addEventListener("scroll", onScroll, { passive: true });
   grid.addEventListener("focusin", onFocus);
   grid.addEventListener("focusout", onBlur);
   seen.observe(grid);
-  frame = requestAnimationFrame(step);
-  const stopDrag = enableDragScroll(grid, wrap);
+  frame = requestAnimationFrame(tick);
+  const stopDrag = enableDragScroll(grid, inMiddle);
 
   grid._stopStrip = () => {
     cancelAnimationFrame(frame);
+    clearTimeout(settleTimer);
     stopDrag();
     seen.disconnect();
     grid.removeEventListener("pointerenter", onEnter);
     grid.removeEventListener("pointerleave", onLeave);
     grid.removeEventListener("pointerdown", hold);
-    grid.removeEventListener("touchstart", hold);
+    grid.removeEventListener("touchstart", onTouchStart);
+    grid.removeEventListener("touchend", onTouchEnd);
+    grid.removeEventListener("touchcancel", onTouchEnd);
     grid.removeEventListener("wheel", hold);
     grid.removeEventListener("scroll", onScroll);
     grid.removeEventListener("focusin", onFocus);
