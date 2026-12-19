@@ -204,7 +204,7 @@ function projectPage(template, project, slug, parts) {
   const title = `${project.title} | ${kind}Project by Ebenezer Ajala`;
   const summary = String(project.shortDesc || "").replace(/\s+/g, " ").trim();
   const description = clip(summary
-    || `${project.title}, a ${kind.toLowerCase()}project by Ebenezer Ajala, WordPress and web developer in Lagos, Nigeria.`);
+    || `${project.title}, a ${kind.toLowerCase()}project by Ebenezer Ajala, website and software developer in Lagos, Nigeria.`);
   const image = absolute(project.featuredImage || project.image);
 
   let text = template.replace(/<title>[^<]*<\/title>/, `<title>${escapeText(title)}</title>`);
