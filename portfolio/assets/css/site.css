@@ -364,6 +364,7 @@ h2,.h2{font-size:clamp(30px,3.7vw,48px);font-weight:800;letter-spacing:-.01em}
 
 /* testimonials */
 .s-quotes{background:var(--sand);padding-top:140px}
+.s-skills:has(+ .s-quotes[hidden]) .wave path{fill:var(--cream)}
 .testimonials-desktop-grid,.soft-skills-grid{display:grid;grid-template-columns:repeat(var(--cols,3),1fr);gap:46px 24px;padding-top:24px}
 .testimonial-card{background:#fff;border-radius:var(--r);padding:40px 26px 24px;position:relative;box-shadow:var(--shadow);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:20px;transition:transform .25s,box-shadow .25s}
 .testimonial-card:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 22px 44px rgba(15,43,91,.13)}
