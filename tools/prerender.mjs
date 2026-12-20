@@ -111,6 +111,14 @@ const extract = (ids) => `(() => {
   return out;
 })()`;
 
+// The Client Feedback section stays hidden while no testimonial is published, so the baked home page
+// matches what the page scripts show (they unhide it as soon as one is published).
+function setFeedbackVisibility(text, show) {
+  const re = /<section class="sec s-quotes"([^>]*?)( hidden)?>/;
+  if (!re.test(text)) throw new Error("index.html: the Client Feedback section was not found.");
+  return text.replace(re, (m, attrs) => `<section class="sec s-quotes"${attrs}${show ? "" : " hidden"}>`);
+}
+
 // Every published project has its own page by now, so an old-style link can only point at a draft.
 function assertNoDraftLinks(parts, where) {
   for (const [id, html] of Object.entries(parts)) {
@@ -357,6 +365,7 @@ try {
     let { text, crlf } = readText(path);
     for (const id of ids) if (id in parts && getInner(text, id) !== null) text = setInner(text, id, parts[id]);
     if (p.file === "projects.html") text = addProjectList(text, data.projects, slugs);
+    if (p.file === "index.html") text = setFeedbackVisibility(text, data.testimonials.length > 0);
     save(path, text, crlf);
     console.log("done");
   }
