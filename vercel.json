@@ -140,6 +140,18 @@
         {
           "type": "query",
           "key": "id",
+          "value": "^prolific-safety$"
+        }
+      ],
+      "destination": "/projects/forney-roofers",
+      "permanent": true
+    },
+    {
+      "source": "/project",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
           "value": "^iit-cbt$"
         }
       ],
@@ -168,18 +180,6 @@
         }
       ],
       "destination": "/projects/iit-inventory-management-system",
-      "permanent": true
-    },
-    {
-      "source": "/project",
-      "has": [
-        {
-          "type": "query",
-          "key": "id",
-          "value": "^prolific-safety$"
-        }
-      ],
-      "destination": "/projects/forney-roofers",
       "permanent": true
     },
     {
