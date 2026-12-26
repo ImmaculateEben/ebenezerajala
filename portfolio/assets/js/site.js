@@ -655,10 +655,204 @@ function initStandaloneNav() {
   if (path) path.textContent = window.location.pathname;
 }
 
+// ---- Motion layer: the parts of the motion that need to follow the scroll or the pointer. ----
+const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
+
+const TL_MARK = 0.62; // how far down the viewport the drawn experience line reaches
+const tlReached = new WeakSet();
+
+// Fills the experience line down to the mark and pops each numbered stop the line has passed.
+// The pops are Web Animations, so nothing is written into the list items themselves.
+function drawTimelines() {
+  const mark = window.innerHeight * TL_MARK;
+  document.querySelectorAll(".path, .timeline").forEach((list) => {
+    list.classList.add("tl-live");
+    const box = list.getBoundingClientRect();
+    const [top, bottom] = list.classList.contains("path") ? [30, 40] : [24, 60]; // the line's insets in site.css
+    const length = box.height - top - bottom;
+    const drawn = length > 0 ? clamp((mark - box.top - top) / length, 0, 1) : 0;
+    list.style.setProperty("--tl-p", drawn.toFixed(4));
+    list.querySelectorAll(".pnum, .timeline-dot").forEach((dot) => {
+      if (tlReached.has(dot)) return;
+      const r = dot.getBoundingClientRect();
+      if (r.top + r.height / 2 > mark) return;
+      tlReached.add(dot);
+      dot.animate(
+        [
+          { scale: 0.62, opacity: 0.5 },
+          { scale: 1.16, opacity: 1, offset: 0.6 },
+          { scale: 1, opacity: 1 },
+        ],
+        { duration: 520, easing: "cubic-bezier(.3,.7,.3,1)", fill: "forwards" }
+      );
+    });
+  });
+}
+
+// One scroll listener drives the progress line under the menu and the experience line.
+function initScrollMotion() {
+  const bar = document.getElementById("navbar");
+  let line = null;
+  if (bar) {
+    line = document.createElement("span");
+    line.className = "scroll-progress";
+    line.setAttribute("aria-hidden", "true");
+    bar.append(line);
+  }
+  let frame = 0;
+  const update = () => {
+    frame = 0;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (line) line.style.setProperty("--sp", max > 0 ? clamp(window.scrollY / max, 0, 1).toFixed(4) : "0");
+    if (!reduceMotion) drawTimelines();
+  };
+  const queue = () => {
+    if (!frame) frame = requestAnimationFrame(update);
+  };
+  window.addEventListener("scroll", queue, { passive: true });
+  window.addEventListener("resize", queue);
+  // main.js redraws the lists when the live content arrives, which changes their height.
+  document.addEventListener("ea:content", () => {
+    queue();
+    setTimeout(queue, 400);
+  });
+  update();
+}
+
+// On wide screens the menu highlight glides to the link under the pointer, then back to the current page.
+function initNavIndicator() {
+  const links = document.getElementById("navLinks");
+  if (!links || reduceMotion) return;
+  const wide = window.matchMedia("(min-width: 1101px)");
+  const pill = document.createElement("span");
+  pill.className = "nav-ind";
+  pill.setAttribute("aria-hidden", "true");
+  links.prepend(pill);
+  const items = [...links.querySelectorAll(".nav-link:not(.nav-panel-cta)")];
+  const current = () => items.find((a) => a.classList.contains("active")) || null;
+  const setBox = (link) => {
+    pill.style.setProperty("--x", `${link.offsetLeft}px`);
+    pill.style.setProperty("--y", `${link.offsetTop}px`);
+    pill.style.setProperty("--w", `${link.offsetWidth}px`);
+    pill.style.setProperty("--h", `${link.offsetHeight}px`);
+  };
+  const moveTo = (link) => {
+    if (!wide.matches) return;
+    if (!link) {
+      links.classList.add("ind-hidden");
+      return;
+    }
+    if (links.classList.contains("ind-hidden")) {
+      // Coming out of hiding: appear in place instead of sliding in from wherever it last was.
+      links.classList.remove("ind-anim");
+      setBox(link);
+      void pill.offsetWidth;
+      links.classList.add("ind-anim");
+      links.classList.remove("ind-hidden");
+      return;
+    }
+    setBox(link);
+  };
+  const rest = () => moveTo(current());
+  const place = () => {
+    if (!wide.matches) return;
+    links.classList.remove("ind-anim");
+    links.classList.toggle("ind-hidden", !current());
+    if (current()) setBox(current());
+    links.classList.add("has-ind");
+    void pill.offsetWidth;
+    links.classList.add("ind-anim");
+  };
+  items.forEach((a) => {
+    a.addEventListener("pointerenter", () => moveTo(a));
+    a.addEventListener("focus", () => moveTo(a));
+  });
+  links.addEventListener("pointerleave", rest);
+  links.addEventListener("focusout", rest);
+  window.addEventListener("resize", place);
+  wide.addEventListener("change", place);
+  document.fonts?.ready.then(place);
+  place();
+}
+
+// With a mouse, the hero artwork shifts slightly with the pointer; site.css gives each part its own depth.
+function initHeroParallax() {
+  const hero = document.querySelector(".hero");
+  const scene = hero?.querySelector(".scene");
+  if (!scene || reduceMotion || !finePointer) return;
+  let frame = 0;
+  let x = 0;
+  let y = 0;
+  const apply = () => {
+    frame = 0;
+    scene.style.setProperty("--mx", x.toFixed(3));
+    scene.style.setProperty("--my", y.toFixed(3));
+  };
+  hero.addEventListener(
+    "pointermove",
+    (event) => {
+      const r = scene.getBoundingClientRect();
+      x = clamp((event.clientX - (r.left + r.width / 2)) / (window.innerWidth / 2), -1, 1);
+      y = clamp((event.clientY - (r.top + r.height / 2)) / (window.innerHeight / 2), -1, 1);
+      if (!frame) frame = requestAnimationFrame(apply);
+    },
+    { passive: true }
+  );
+  hero.addEventListener("pointerleave", () => {
+    x = 0;
+    y = 0;
+    if (!frame) frame = requestAnimationFrame(apply);
+  });
+}
+
+// With a mouse, a project card leans toward the pointer. Cards are drawn later, so this listens on the page.
+const TILT_MAX = 5; // degrees
+function initCardTilt() {
+  if (reduceMotion || !finePointer) return;
+  let card = null;
+  let last = null;
+  let frame = 0;
+  const release = () => {
+    if (!card) return;
+    card.classList.remove("tilt");
+    card.style.removeProperty("--rx");
+    card.style.removeProperty("--ry");
+    card = null;
+  };
+  const lean = () => {
+    frame = 0;
+    if (!card || !last) return;
+    const r = card.getBoundingClientRect();
+    const px = clamp((last.clientX - r.left) / r.width, 0, 1) - 0.5;
+    const py = clamp((last.clientY - r.top) / r.height, 0, 1) - 0.5;
+    card.style.setProperty("--ry", `${(px * 2 * TILT_MAX).toFixed(2)}deg`);
+    card.style.setProperty("--rx", `${(-py * 2 * TILT_MAX).toFixed(2)}deg`);
+    card.classList.add("tilt");
+  };
+  document.addEventListener(
+    "pointermove",
+    (event) => {
+      const hit = event.pointerType === "mouse" && event.target instanceof Element ? event.target.closest(".project-card") : null;
+      if (hit !== card) release();
+      if (!hit) return;
+      card = hit;
+      last = event;
+      if (!frame) frame = requestAnimationFrame(lean);
+    },
+    { passive: true }
+  );
+  document.documentElement.addEventListener("pointerleave", release);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   if (document.body.hasAttribute("data-standalone")) initStandaloneNav();
   initMenuState();
   initCountUps();
   initTagMarquees();
   initSkillStrip();
+  initScrollMotion();
+  initNavIndicator();
+  initHeroParallax();
+  initCardTilt();
 });

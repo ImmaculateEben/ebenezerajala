@@ -810,3 +810,147 @@ a.contact-channel-value:hover{color:var(--sun);text-decoration:underline}
 @media (max-width:420px){
   .tgrid.four{gap:14px}
 }
+
+/* ============ motion layer ============ */
+/* Moving between pages: the old page eases out and the new one eases in. On wide screens the menu bar holds still.
+   The @view-transition opt-in sits in each page head, not here: Chrome can decide before this file is applied
+   when the first frame comes while the page is still loading, and then it skips the transition. */
+@keyframes vt-out{to{opacity:0;transform:translateY(-10px)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(18px)}}
+@media (min-width:1101px){
+  #navbar{view-transition-name:site-nav}
+  ::view-transition-old(root){animation:vt-out .2s ease-in both}
+  ::view-transition-new(root){animation:vt-in .42s cubic-bezier(.2,.7,.3,1) both}
+}
+
+/* How far down the page the visitor is, drawn along the bottom edge of the menu bar. */
+.scroll-progress{position:absolute;left:0;right:0;top:100%;height:3px;background:linear-gradient(90deg,var(--blue),var(--orange) 70%,var(--sun));transform:scaleX(var(--sp,0));transform-origin:0 50%;pointer-events:none}
+
+/* The menu highlight glides to the link under the pointer and back to the current page. */
+.nav-ind{display:none}
+@media (min-width:1101px){
+  .nav-links{position:relative}
+  .nav-link{position:relative;z-index:1}
+  .nav-ind{display:block;position:absolute;left:0;top:0;width:var(--w,0);height:var(--h,0);border-radius:999px;background:#E6EEFF;transform:translate(var(--x,0),var(--y,0));opacity:0;pointer-events:none}
+  .nav-links.has-ind .nav-ind{opacity:1}
+  .nav-links.has-ind.ind-hidden .nav-ind{opacity:0}
+  .nav-links.ind-anim .nav-ind{transition:transform .38s cubic-bezier(.3,.9,.3,1),width .38s cubic-bezier(.3,.9,.3,1),opacity .2s}
+  .nav-links.has-ind .nav-link:hover,.nav-links.has-ind .nav-link.active{background:transparent}
+}
+
+/* The experience line fills in as the page scrolls, and each numbered stop pops when the line reaches it. */
+.tl-live::after{content:"";position:absolute;width:3px;border-radius:3px;background:var(--sun);transform:scaleY(var(--tl-p,0));transform-origin:50% 0;pointer-events:none}
+.path.tl-live::after{left:24px;top:30px;bottom:40px}
+.timeline.tl-live::after{left:27px;top:24px;bottom:60px}
+.tl-live .pnum,.tl-live .timeline-dot{scale:.62;opacity:.5}
+@media (max-width:767px){
+  .path.tl-live::after{left:20px}
+  .timeline.tl-live::after{left:21px}
+}
+
+@keyframes m-slide-r{from{opacity:0;transform:translateX(-34px)}to{opacity:1;transform:none}}
+@keyframes m-rise-grow{from{opacity:0;transform:translateY(34px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes m-pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes m-sun-in{from{opacity:0;transform:translateY(34px) scale(.7)}to{opacity:1;transform:none}}
+@keyframes m-glow{0%,100%{box-shadow:0 0 0 14px rgba(242,179,61,.14)}50%{box-shadow:0 0 0 24px rgba(242,179,61,.08)}}
+@keyframes m-photo-in{from{scale:.86}to{scale:1}}
+@keyframes m-fade-in{from{opacity:0}to{opacity:1}}
+@keyframes m-drift{from{transform:translateX(-10px)}to{transform:translateX(12px)}}
+@keyframes m-badge-in{from{opacity:0;scale:.2}to{opacity:1;scale:1}}
+@keyframes m-bubble-in{from{opacity:0;scale:.5}to{opacity:1;scale:1}}
+@keyframes m-twinkle{0%,100%{scale:1;opacity:1}50%{scale:.55;opacity:.45}}
+@keyframes m-breathe{0%,100%{scale:1}50%{scale:1.07}}
+@keyframes m-cursor{0%,12%{translate:0 0;scale:1}32%,37%{translate:-84px 6px;scale:1}41%{translate:-84px 6px;scale:.8}47%,58%{translate:-84px 6px;scale:1}80%,100%{translate:0 0;scale:1}}
+@keyframes m-press{0%,38%{scale:1}42%{scale:.9}48%,100%{scale:1}}
+@keyframes m-wave{0%,100%{rotate:-3deg}50%{rotate:4deg}}
+@keyframes m-bob{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes m-flag{0%,100%{transform:skewY(-4deg)}50%{transform:skewY(5deg) scaleX(.94)}}
+@keyframes m-ping{0%,55%,100%{scale:1}28%{scale:1.16}}
+@keyframes m-dot{0%,55%,100%{translate:0 0}28%{translate:0 -6px}}
+@keyframes m-beat{0%,42%,100%{scale:1}14%{scale:1.2}28%{scale:.96}}
+@keyframes m-plane{0%,100%{translate:0 0;rotate:0deg}25%{translate:-10px -13px;rotate:-10deg}50%{translate:-24px -3px;rotate:-2deg}75%{translate:-9px 10px;rotate:9deg}}
+
+@media (prefers-reduced-motion:no-preference){
+  /* Items in a row arrive one after another. A delay-N class on the item still wins. */
+  :where(.reveal){--d:0s}
+  :where(.reveal:nth-child(4n+2)){--d:.08s}
+  :where(.reveal:nth-child(4n+3)){--d:.16s}
+  :where(.reveal:nth-child(4n)){--d:.24s}
+  :where(.tech-stack-item:nth-child(8n+1)){--d:0s}
+  :where(.tech-stack-item:nth-child(8n+2)){--d:.035s}
+  :where(.tech-stack-item:nth-child(8n+3)){--d:.07s}
+  :where(.tech-stack-item:nth-child(8n+4)){--d:.105s}
+  :where(.tech-stack-item:nth-child(8n+5)){--d:.14s}
+  :where(.tech-stack-item:nth-child(8n+6)){--d:.175s}
+  :where(.tech-stack-item:nth-child(8n+7)){--d:.21s}
+  :where(.tech-stack-item:nth-child(8n)){--d:.245s}
+
+  /* Headings come in from the side, cards grow in, chips pop. */
+  .sec-head.reveal.active,.pathtitle.reveal.active,.about-copy.reveal.active,.copy.reveal.active,.contact-info.reveal.active{animation-name:m-slide-r}
+  .project-card.reveal.active,.skill-category.reveal.active,.soft-skill-item.reveal.active,.edu-card.reveal.active,.testimonial-card.reveal.active,.pcard.reveal.active,.desc-card.reveal.active,.contact-card.reveal.active,.cta-box.reveal.active,.timeline-item.reveal.active,.pstep.reveal.active{animation-name:m-rise-grow}
+  .tech-stack-item.reveal.active,.btn.reveal.active{animation-name:m-pop;animation-duration:.5s;animation-timing-function:cubic-bezier(.34,1.56,.64,1)}
+
+  /* Home hero: the sun rises, the photo pops, the icons arrive one by one, then the thought bubble. */
+  .sc-sun{animation:m-sun-in .9s cubic-bezier(.2,.8,.3,1) .25s backwards,m-glow 5s ease-in-out 1.2s infinite}
+  .sc-photo{animation:m-photo-in .8s cubic-bezier(.34,1.4,.64,1) .35s backwards}
+  .sc-cloud{animation:m-fade-in .6s ease .7s backwards,m-drift 11s ease-in-out infinite alternate}
+  .sc-cloud.c2{animation-duration:.6s,14s;animation-delay:.85s,-4s}
+  .scene .sc-badge{animation:floaty var(--fdur,5s) ease-in-out var(--fdel,0s) infinite,m-badge-in .55s cubic-bezier(.34,1.56,.64,1) var(--pop,.8s) backwards}
+  .sc-badge.b4{--fdur:5.5s;--fdel:-3.5s;--pop:.75s}
+  .sc-badge.b1{--fdur:6s;--fdel:-2s;--pop:.85s}
+  .sc-badge.b2{--pop:.95s}
+  .sc-badge.b3{--fdur:6.5s;--fdel:-1s;--pop:1.05s}
+  .sc-badge.b6{--fdur:6.5s;--fdel:-1s;--pop:1.15s}
+  .sc-badge.b7{--pop:1.25s}
+  .sc-badge.b5{--fdur:6s;--fdel:-2s;--pop:1.35s}
+  .sc-tail.t2{animation:m-badge-in .35s cubic-bezier(.34,1.56,.64,1) 1.55s backwards}
+  .sc-tail.t1{animation:m-badge-in .35s cubic-bezier(.34,1.56,.64,1) 1.65s backwards}
+  .sc-bubble{transform-origin:22% 100%;animation:m-bubble-in .6s cubic-bezier(.34,1.5,.64,1) 1.78s backwards}
+  .sc-spark{animation:m-twinkle 2.8s ease-in-out infinite}
+  .sc-spark.s2{animation-delay:-.9s}
+  .sc-spark.s3{animation-delay:-1.8s}
+
+  /* Page and call-to-action artwork: clouds drift, sparkles twinkle, the sun breathes. */
+  .phero-art use[href="#cloud"],.cta-art use[href="#cloud"]{animation:m-drift 12s ease-in-out infinite alternate}
+  .phero-art use[href="#spark"],.cta-art use[href="#spark"]{transform-box:fill-box;transform-origin:center;animation:m-twinkle 2.8s ease-in-out infinite}
+  .phero-art use[href="#spark"]+use[href="#spark"],.cta-art use[href="#spark"]+use[href="#spark"]{animation-delay:-.9s}
+  .phero-art use[href="#spark"]+use[href="#spark"]+use[href="#spark"],.cta-art use[href="#spark"]+use[href="#spark"]+use[href="#spark"]{animation-delay:-1.8s}
+  .phero-art circle[fill="url(#ph-sun)"],.cta-art circle[fill="url(#cta-sun)"]{transform-box:fill-box;transform-origin:center;animation:m-breathe 5s ease-in-out infinite}
+
+  /* One small story per illustration. */
+  .a-cursor{transform-box:fill-box;transform-origin:0 0;animation:m-cursor 6s cubic-bezier(.5,0,.3,1) infinite}
+  .a-btn{transform-box:fill-box;transform-origin:center;animation:m-press 6s ease infinite}
+  .a-wave{transform-box:fill-box;transform-origin:30% 100%;animation:floaty 5s ease-in-out infinite,m-wave 3.4s ease-in-out infinite}
+  .a-tier{animation:m-bob 3.6s ease-in-out infinite}
+  .a-tier.t2{animation-delay:.3s}
+  .a-tier.t3{animation-delay:.6s}
+  .a-flag{transform-box:fill-box;transform-origin:0 50%;animation:m-flag 2.6s ease-in-out infinite}
+  .a-ping{transform-box:fill-box;transform-origin:center;animation:m-ping 3s ease-in-out infinite}
+  .a-ping.p2{animation-delay:1s}
+  .a-dot{animation:m-dot 1.4s ease-in-out infinite}
+  .a-dot.d2{animation-delay:.18s}
+  .a-dot.d3{animation-delay:.36s}
+  .a-beat{transform-box:fill-box;transform-origin:center;animation:m-beat 1.8s ease-in-out infinite}
+  .a-plane{transform-box:fill-box;transform-origin:center;animation:m-plane 5.5s ease-in-out infinite}
+
+  /* A light sweeps across a button under the pointer. */
+  .btn{position:relative;overflow:hidden}
+  .btn::after{content:"";position:absolute;inset:-2px;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);transform:translateX(-130%);pointer-events:none}
+  .btn:hover::after{transform:translateX(130%);transition:transform .65s ease}
+
+  /* Project cards lean toward the pointer. */
+  .project-card.tilt{transform:perspective(900px) translateY(-8px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .1s ease-out,box-shadow .25s;box-shadow:0 22px 44px rgba(15,43,91,.14)}
+}
+
+/* With a mouse on a wide screen, the hero artwork shifts a little with the pointer for depth. */
+@media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) and (min-width:1101px){
+  .scene>*{translate:calc(var(--mx,0)*var(--depth,0px)) calc(var(--my,0)*var(--depth,0px));transition:translate .35s cubic-bezier(.2,.7,.3,1)}
+  .sc-panel,.sc-ground{--depth:-5px}
+  .sc-sun{--depth:-12px}
+  .sc-cloud{--depth:20px}
+  .sc-photo{--depth:7px}
+  .sc-badge{--depth:16px}
+  .sc-badge.b2,.sc-badge.b5,.sc-badge.b6{--depth:24px}
+  .sc-bubble,.sc-tail{--depth:11px}
+  .sc-spark{--depth:28px}
+}
