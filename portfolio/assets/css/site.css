@@ -868,7 +868,7 @@ a.contact-channel-value:hover{color:var(--sun);text-decoration:underline}
 @keyframes m-ping{0%,55%,100%{scale:1}28%{scale:1.16}}
 @keyframes m-dot{0%,55%,100%{translate:0 0}28%{translate:0 -6px}}
 @keyframes m-beat{0%,42%,100%{scale:1}14%{scale:1.2}28%{scale:.96}}
-@keyframes m-plane{0%,100%{translate:0 0;rotate:0deg}25%{translate:-10px -13px;rotate:-10deg}50%{translate:-24px -3px;rotate:-2deg}75%{translate:-9px 10px;rotate:9deg}}
+@keyframes m-plane{0%,100%{translate:0 0;rotate:0deg}50%{translate:8px -7px;rotate:-4deg}}
 
 @media (prefers-reduced-motion:no-preference){
   /* Items in a row arrive one after another. A delay-N class on the item still wins. */
@@ -912,7 +912,8 @@ a.contact-channel-value:hover{color:var(--sun);text-decoration:underline}
 
   /* Page and call-to-action artwork: clouds drift, sparkles twinkle, the sun breathes. */
   .phero-art use[href="#cloud"],.cta-art use[href="#cloud"]{animation:m-drift 12s ease-in-out infinite alternate}
-  .phero-art use[href="#spark"],.cta-art use[href="#spark"]{transform-box:fill-box;transform-origin:center;animation:m-twinkle 2.8s ease-in-out infinite}
+  /* Each sparkle names its own centre in the page markup: a placed <use> has no usable box of its own to centre on. */
+  .phero-art use[href="#spark"],.cta-art use[href="#spark"]{animation:m-twinkle 2.8s ease-in-out infinite}
   .phero-art use[href="#spark"]+use[href="#spark"],.cta-art use[href="#spark"]+use[href="#spark"]{animation-delay:-.9s}
   .phero-art use[href="#spark"]+use[href="#spark"]+use[href="#spark"],.cta-art use[href="#spark"]+use[href="#spark"]+use[href="#spark"]{animation-delay:-1.8s}
   .phero-art circle[fill="url(#ph-sun)"],.cta-art circle[fill="url(#cta-sun)"]{transform-box:fill-box;transform-origin:center;animation:m-breathe 5s ease-in-out infinite}
