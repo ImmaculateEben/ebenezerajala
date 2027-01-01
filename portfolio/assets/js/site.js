@@ -845,7 +845,15 @@ function initCardTilt() {
   document.documentElement.addEventListener("pointerleave", release);
 }
 
+function initFooterYear() {
+  const year = String(new Date().getFullYear());
+  document.querySelectorAll("[data-year]").forEach((el) => {
+    el.textContent = year;
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+  initFooterYear();
   if (document.body.hasAttribute("data-standalone")) initStandaloneNav();
   initMenuState();
   initCountUps();
